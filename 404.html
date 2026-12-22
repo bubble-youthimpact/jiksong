@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JIKSONG</title>
+<meta name="robots" content="noindex">
+<script>
+/* GitHub Pages serves this file for any address it doesn't have (like /farms).
+   It hands the address to index.html, which shows the right page, or its own "not found" page. */
+(function () {
+  var l = window.location;
+  var base = l.hostname.endsWith('github.io') && l.pathname.split('/')[1] ? '/' + l.pathname.split('/')[1] + '/' : '/';
+  var rest = l.pathname.slice(base.length);
+  l.replace(base + '?p=' + encodeURIComponent('/' + rest + l.search) + l.hash);
+})();
+</script>
+</head>
+<body></body>
+</html>
