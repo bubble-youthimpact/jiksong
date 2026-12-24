@@ -390,16 +390,27 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .demo-box{margin-top:28px;padding:18px 20px;border:1.5px dashed var(--line);border-radius:20px}
 .demo-box p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
 .demo-box b{color:var(--ink)}
-.save-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:50%;background:transparent;color:var(--green);cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
-.save-btn:hover{border-color:var(--green)}
-.save-btn:active{transform:scale(.92)}
-.save-btn.on{background:transparent;border-color:#D9463B;color:#D9463B}
+.save-btn{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-4px -8px 0 0;padding:0;border:0;border-radius:50%;background:none;color:var(--green);cursor:pointer;transition:transform .15s,color .15s}
+.save-btn svg{width:26px;height:26px}
+.save-btn:hover{transform:scale(1.12)}
+.save-btn:active{transform:scale(.9)}
+.save-btn.on{color:#D9463B}
+.st-name{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.st-name h2{min-width:0}
+.save-btn.on-photo{width:44px;height:44px;margin:0;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.save-btn.on-photo:hover{transform:scale(1.12)}
+.save-btn.on-photo.on{color:#FF5A4E}
+.st-hero .save-btn svg{position:static;inset:auto;width:30px;height:30px;object-fit:initial}
+.st-name .save-btn{position:relative;top:-1px;margin-right:-7px}
+.save-btn.on svg{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.save-btn,.save-btn.on svg{transition:none;animation:none}}
 .name-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.name-row .save-btn{margin-top:-4px}
+.name-row .save-btn{margin-top:-1px}
 .name-row h3{min-width:0}
 .hcard .yl{display:block;margin-bottom:6px}
 .hcard .name-row{margin-bottom:12px}
-.st-save{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 18px;font-weight:600;color:var(--muted)}
+.st-save{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 18px;font-weight:600;color:var(--muted)}
 .prods li .price{font-weight:600;white-space:nowrap}
 .prods li .price small{font-weight:500;color:var(--muted);font-size:13px}
 .saved-card{margin-top:0}
@@ -742,15 +753,14 @@ const findFarm = id => allFarms().find(f => f.id === id);
 
 /* ---------- Saved farms ---------- */
 const isSaved = id => !!me()?.saved?.includes(id);
-const heart = on => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.8c0 5.7-7.5 10.3-7.5 10.3z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const heart = on => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const saveBtn = (f, cls = '') => { const on = isSaved(f.id), label = on ? 'Remove ' + esc(f.name) + ' from saved farms' : 'Save ' + esc(f.name); return `<button class="save-btn${cls ? ' ' + cls : ''}${on ? ' on' : ''}" data-action="savefarm" data-farm="${f.id}" aria-pressed="${on}" aria-label="${label}" title="${on ? 'Saved' : 'Save farm'}">${heart(on)}</button>`; };
 function toggleSaved(id, forceOn, quiet){
   const u = me(), f = findFarm(id); if (!u || !f) return;
   const on = forceOn ?? !isSaved(id);
   u.saved = on ? [...new Set([...(u.saved || []), id])] : (u.saved || []).filter(x => x !== id);
   commitMe().catch(() => {});
-  document.querySelectorAll(`.save-btn[data-farm="${id}"]`).forEach(b => b.outerHTML = saveBtn(f));
-  document.querySelectorAll('.st-save span').forEach(t => t.textContent = on ? 'Saved to your profile' : 'Save this farm');
+  document.querySelectorAll(`.save-btn[data-farm="${id}"]`).forEach(b => b.outerHTML = saveBtn(f, b.classList.contains('on-photo') ? 'on-photo' : ''));
   if (parse().path === '/profile' && !$('#modal').classList.contains('open')) render(true);
   if (!quiet) toast(on ? `Saved ${f.name}.` : `Removed ${f.name} from saved farms.`);
 }
@@ -781,6 +791,7 @@ function parse(){
 const go = h => { history.pushState(null, '', url(h)); render(false); };
 function fixLinks(root = document){ root.querySelectorAll('a[href^="#/"]').forEach(a => a.setAttribute('href', url(a.getAttribute('href')))); }
 document.addEventListener('click', e => {
+  { const raw = e.target.closest('a[href^="#/"]'); if (raw && !window.JK_PREVIEW){ e.preventDefault(); go(raw.getAttribute('href').slice(1)); return; } }
   const a = e.target.closest('a[href]');
   if (!a || a.target || a.hasAttribute('download') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const t = new URL(a.href, location.href);
@@ -811,7 +822,7 @@ function renderMobileMenu(){
     <div class="mm-foot">${u ? `<p class="muted">Signed in as ${esc(u.name)}</p><button class="btn btn-outline wide" data-action="logout">Log Out</button>` : `<a class="btn btn-green wide" href="#/signup">Join JIKSONG</a>`}</div>`;
 }
 let menuReturn = null;
-function openMenu(){ const m = $('#mmenu'); renderMobileMenu(); m.hidden = false; menuReturn = document.activeElement; $('.menu-btn')?.setAttribute('aria-expanded', 'true'); m.querySelector('.mm-close').focus({preventScroll: true, focusVisible: false}); }
+function openMenu(){ const m = $('#mmenu'); renderMobileMenu(); fixLinks(m); m.hidden = false; menuReturn = document.activeElement; $('.menu-btn')?.setAttribute('aria-expanded', 'true'); m.querySelector('.mm-close').focus({preventScroll: true, focusVisible: false}); }
 function closeMenu(){ const m = $('#mmenu'); if (m.hidden) return; m.hidden = true; $('.menu-btn')?.setAttribute('aria-expanded', 'false'); if (menuReturn && document.contains(menuReturn)) menuReturn.focus(); menuReturn = null; }
 
 function render(keepScroll){
@@ -970,12 +981,11 @@ function storyHTML(f){
   const st = storyFor(f), dist = distFor(f);
   return `<div class="st-hero">${farmImg(f)}<div class="st-hero-txt">
       <p class="st-kicker">${esc(st.kicker || 'A Jiksong field story')} · ${esc(f.loc)}</p>
-      <h2>${esc(f.name)}</h2>
+      <div class="st-name"><h2>${esc(f.name)}</h2>${saveBtn(f, 'on-photo')}</div>
       <p class="st-by">${esc(st.byline || 'as told by ' + st.farmer)}</p></div></div>
   <div class="st-body">
     ${st.quote ? `<blockquote class="st-quote"><p>“${esc(st.quote)}”</p><footer>— ${esc(st.quoteBy || st.farmer + ', founded ' + st.founded)}</footer></blockquote>` : ''}
     ${st.links?.length ? `<div class="st-links">${st.links.map(([l, u]) => `<a class="btn btn-outline btn-sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>` : ''}
-    <div class="st-save"><span>${isSaved(f.id) ? 'Saved to your profile' : 'Save this farm'}</span>${saveBtn(f)}</div>
     <div class="card st-harvest"><p class="eyebrow">Available harvest</p><h3>At the market stall</h3>
       <ul class="prods${f.products.length > 6 ? ' clamp' : ''}">${f.products.map((p, i) => `<li${i >= 6 ? ' class="extra"' : ''}><strong>${esc(p.name)}</strong><b class="price">${money(p.price)}<small>/${esc(p.unit)}</small></b></li>`).join('')}</ul>${f.products.length > 6 ? `<button class="more" data-action="morestory" data-n="${f.products.length - 6}">Show all ${f.products.length} items</button>` : ''}</div>
     ${f.gallery?.length ? `<p class="eyebrow st-label">From the market stall</p><div class="st-gallery">${f.gallery.map((g, i) => `<button class="st-shot" data-action="shot" data-farm="${f.id}" data-i="${i}" aria-label="View photo: ${esc(g.cap)}"><img src="${g.src}" alt="${esc(g.cap)}" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
