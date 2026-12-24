@@ -2,9 +2,27 @@ rules_version = '2';
 // Paste into Firebase console → Firestore Database → Rules, then Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
+
     // Each person's profile (details, location, saved farms): only they can read, change or delete it.
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Farm page comments: anyone can read and post. Logged-out posts must be "Guest".
+    // Only the logged-in author can delete their own comment. Nobody can edit.
+    match /comments/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['farmId', 'name', 'text', 'uid', 'createdAt'])
+        && request.resource.data.farmId is string && request.resource.data.farmId.size() > 0 && request.resource.data.farmId.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+        && request.resource.data.createdAt == request.time
+        && (
+          (request.auth == null && request.resource.data.uid == null && request.resource.data.name == 'Guest')
+          || (request.auth != null && request.resource.data.uid == request.auth.uid)
+        );
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
   }
 }
