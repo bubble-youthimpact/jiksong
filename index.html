@@ -14,6 +14,26 @@ document.write('<base href="' + window.JK_BASE + '">');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JIKSONG — From Dirt to Door</title>
+<meta name="description" content="Order fresh produce straight from the family farms at the Andover Farmers Market. Browse farm profiles with real photos and prices, and every dollar goes to the farmer.">
+<meta name="application-name" content="JIKSONG">
+<meta name="apple-mobile-web-app-title" content="JIKSONG">
+<meta name="theme-color" content="#0B4A2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JIKSONG">
+<meta property="og:title" content="JIKSONG — From Dirt to Door">
+<meta property="og:description" content="Order fresh produce straight from the family farms at the Andover Farmers Market. Browse farm profiles with real photos and prices, and every dollar goes to the farmer.">
+<meta property="og:url" content="https://bubble-youthimpact.github.io/jiksong/">
+<meta property="og:image" content="https://bubble-youthimpact.github.io/jiksong/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The JIKSONG homepage: From Dirt to Door. Farmers Earn More., with photos of kale, squash and romanesco from the Andover Farmers Market">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JIKSONG — From Dirt to Door">
+<meta name="twitter:description" content="Order fresh produce straight from the family farms at the Andover Farmers Market. Browse farm profiles with real photos and prices, and every dollar goes to the farmer.">
+<meta name="twitter:image" content="https://bubble-youthimpact.github.io/jiksong/images/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -124,7 +144,8 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 @keyframes pulse{50%{opacity:.35}}
 .display{font-family:var(--display);font-weight:800;font-size:clamp(46px,6.2vw,84px);line-height:1.02;letter-spacing:-.045em;margin:26px 0 26px}
 .display .g{color:var(--green)}
-.hero-form{display:flex;gap:12px;margin:34px 0 26px;max-width:600px}
+.hero-cta{margin:32px 0}
+.hero-cta .btn{padding:18px 32px;font-size:17px}
 .hero-form .field{flex:1;min-width:0;padding:18px 22px}
 .hero-form .btn{padding:18px 30px;font-size:17px;white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;padding:0;margin:0;list-style:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
@@ -276,13 +297,13 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 
 /* Footer */
 .site-foot{background:var(--footer);color:var(--footer-ink);padding:72px 0 44px}
-.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,auto);gap:56px;padding-bottom:62px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
 .site-foot .logo{color:#fff;font-size:26px}
 .site-foot p{color:var(--footer-muted);max-width:44ch;margin:16px 0 0}
-.foot-col h4{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--footer-muted);margin:6px 0 16px}
-.foot-col a{display:block;color:var(--footer-ink);text-decoration:none;margin-bottom:10px}
-.foot-col a:hover{text-decoration:underline}
-.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--footer-muted)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--footer-muted)}
+.foot-legal{display:flex;gap:24px}
+.foot-legal a{color:var(--footer-ink);text-decoration:none;padding:6px 0}
+.foot-legal a:hover{text-decoration:underline}
 
 /* Toast & modal */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:100;max-width:calc(100% - 32px);text-align:center}
@@ -369,8 +390,6 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
   .hero{grid-template-columns:1fr;padding-top:44px}
   .tiles{height:min(520px,70vw);min-height:0;max-width:none}
   .cart-grid{grid-template-columns:1fr}
-  .foot-top{grid-template-columns:1fr 1fr 1fr}
-  .foot-top>div:first-child{grid-column:1/-1}
 }
 @media (max-width:860px){
   .site-head .wrap{grid-template-columns:1fr auto;height:72px}
@@ -392,7 +411,6 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
   .prow .field:first-child{grid-column:1/-1}
   .section-head{flex-direction:column;align-items:flex-start}
   .dialog-body{padding:26px}
-  .foot-top{grid-template-columns:1fr 1fr}
 }
 
 
@@ -407,6 +425,7 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .btn[disabled].btn-google{background:#fff;color:#777}
 
 /* Responsive fixes */
+@media (max-width:640px){.wrap.hero{padding-top:36px;padding-bottom:64px}}
 .hero>*,.p-grid>*,.cart-grid>*,.farm-grid>*,.stats .grid>*,.foot-top>*{min-width:0}
 .p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stat b{overflow-wrap:anywhere}
@@ -468,11 +487,8 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
         <a class="logo" href="#/">JIKSONG</a>
         <p>A direct-freight agency connecting urban tables to regional family farms. No middlemen. No markup. Just the harvest.</p>
       </div>
-      <div class="foot-col"><h4>Platform</h4><a href="#/farms">Farms</a><a href="#/cart">Cart</a><a href="#/impact">Impact</a></div>
-      <div class="foot-col"><h4>Community</h4><a href="#/login?farmer=1">Farmer Login</a><a href="#/carriers">Carrier Network</a><a href="#/press">Press Kit</a></div>
-      <div class="foot-col"><h4>Legal</h4><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></div>
     </div>
-    <div class="foot-bot"><span>© 2026 Jiksong Co-op</span><span>Rooted in the soil</span></div>
+    <div class="foot-bot"><span>© 2026 Jiksong Co-op</span><nav class="foot-legal" aria-label="Legal"><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></nav></div>
   </div>
 </footer>
 <div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
@@ -496,9 +512,9 @@ const zipOk = z => /^\d{5}$/.test(z);
 const asset = p => p;
 const pic = (src, alt, eager) => `<img src="${asset(src)}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
 const HERO_PICS = [
-  ['images/farms/gaouette/07.jpg', 'Cucumbers, sweet red bell peppers and zucchini at Gaouette Farm'],
-  ['images/farms/pleasant-valley/05.jpg', 'Leeks, beets, carrots, peppers and potatoes at Pleasant Valley Gardens'],
-  ['images/farms/farmer-daves/07.jpg', "Cut herbs, husk tomatoes and tomatoes at Farmer Dave's"]
+  ['images/farms/gaouette/05.jpg', 'Kale by the bunch at Gaouette Farm'],
+  ['images/farms/gaouette/04.jpg', 'Delicata squash, butternut squash and garlic at Gaouette Farm'],
+  ['images/farms/farmer-daves/05.jpg', "Romanesco, radishes, beets and scallions at Farmer Dave's"]
 ];
 
 /* ---------- Art (inline SVG) ---------- */
@@ -571,13 +587,13 @@ const FARMS = [];
 const gal = (dir, caps) => caps.map((c, i) => ({src: asset(`images/farms/${dir}/${String(i + 1).padStart(2, '0')}.jpg`), cap: c}));
 const P = (name, price, unit) => ({id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, price, unit});
 const MARKET_FARMS = [
-  {id:'gaouette', name:'Gaouette Farm', loc:'Merrimack Valley, MA', desc:'Family farm growing fruit and vegetables with organic methods for over 15 years.', badge:'Organic methods', base:6.8, farmer:'Isaac Gaouette', since:2007,
+  {id:'gaouette', name:'Gaouette Farm', loc:'Andover area, MA', desc:'Family farm growing fruit and vegetables with organic methods for over 15 years.', badge:'Organic methods', base:6.8, farmer:'Isaac Gaouette', since:2007,
    gallery: gal('gaouette', ['Butternut squash','Green beans and sweet potatoes','Adirondack Blue and Yukon Gold potatoes','Delicata squash, butternut squash and garlic','Kale by the bunch','Spring mix and spinach','Cucumbers, sweet red bell peppers and zucchini','Carrots and broccoli','Purple peppers and cucumbers','Apples by the container','Field-grown cherry tomatoes and Macoun apples']), coverAt: 6,
    products:[P('Butternut Squash',5,'each · 2 for $8'),P('Green Beans',8,'container'),P('Sweet Potatoes',3.99,'lb'),P('Adirondack Blue Potatoes',8,'container'),P('Yukon Gold Potatoes',8,'quart'),P('Delicata Squash',5,'each'),P('Garlic',4,'each'),P('Kale',4,'bunch'),P('Spring Mix',6,'bag'),P('Spinach',6,'bag'),P('Cucumbers',2,'each'),P('Sweet Red Bell Peppers',3,'each'),P('Zucchini',3.99,'lb'),P('Carrots',6,'bunch'),P('Broccoli',5,'each'),P('Purple Peppers',7,'container'),P('Apples',8,'container'),P('Field Grown Cherry Tomatoes',5,'container'),P('Macoun Apples',3.99,'lb')]},
-  {id:'pleasant-valley', name:'Pleasant Valley Gardens', loc:'Methuen, MA', desc:'Five-generation family farm with a CSA, farm stand and greenhouse.', badge:'IPM', base:6.1, farmer:'LuAnne Bonanno', since:1910,
+  {id:'pleasant-valley', name:'Pleasant Valley Gardens', loc:'Andover area, MA', desc:'Five-generation family farm with a CSA, farm stand and greenhouse.', badge:'IPM', base:6.1, farmer:'LuAnne Bonanno', since:1910,
    gallery: gal('pleasant-valley', ['Seedless watermelon','Sweet corn by the dozen','The Pleasant Valley Gardens stall','Leeks, beets and carrots under the farm banner','Leeks, beets, carrots, peppers and potatoes','Spinach, kale and carrots']), coverAt: 4,
    products:[P('Seedless Watermelon',10,'each'),P('Sweet Corn',9,'dozen'),P('Winter Squash',0.9,'lb'),P('Leeks',4,'bunch'),P('Beets',4.5,'bunch'),P('Carrots',4,'bunch'),P('Hot Peppers',5,'lb'),P('White Potatoes',1.5,'each'),P('Spinach',5,'bunch'),P('Kale',5,'bunch')]},
-  {id:'farmer-daves', name:"Farmer Dave's", loc:'Dracut, MA', desc:'Diversified farm north of Boston with a year-round CSA and three farm stands.', badge:'IPM', base:9.6, farmer:'Jane Bowie', since:null,
+  {id:'farmer-daves', name:"Farmer Dave's", loc:'Andover area, MA', desc:'Diversified farm north of Boston with a year-round CSA and three farm stands.', badge:'IPM', base:9.6, farmer:'Jane Bowie', since:null,
    gallery: gal('farmer-daves', ['Apples','Pears and Honeycrisp apples','Acorn and kabocha squash','Spaghetti, butternut and kabocha squash','Romanesco, radishes, beets and scallions','Husk tomatoes, cherry tomatoes and raspberries','Cut herbs, husk tomatoes and tomatoes','Yellow onions and multicolor peppers','Cabbage','Broccoli, cauliflower and slicing cucumbers','Green and wax beans','Mizuna and carrots','Lettuce, Swiss chard and kale']), coverAt: 6,
    products:[P('Apples',2.29,'lb'),P('Pears',3.5,'lb'),P('Honeycrisp Apples',3,'lb'),P('Acorn Squash',1.5,'lb'),P('Kabocha',2,'lb'),P('Butternut Squash',1.5,'lb'),P('Romanesco',3.5,'lb'),P('Radishes',3,'bunch'),P('Beets',3.5,'bunch'),P('Scallion',3,'bunch'),P('Peas',5,'pint'),P('Husk Tomatoes',5,'pint'),P('Raspberries',5,'half pint'),P('Cut Herbs',2.5,'bunch'),P('Tomatoes',4,'lb'),P('Onions',1.99,'lb'),P('Multicolor Peppers',4,'lb'),P('Cabbage',1.8,'lb'),P('Broccoli',3.5,'lb'),P('Slicing Cucumbers',2,'each'),P('Green and Wax Beans',3.5,'lb'),P('Mizuna',4,'bunch'),P('Carrots',3,'bag'),P('Lettuce',3.5,'bag'),P('Swiss Chard',3.5,'bunch'),P('Kale',3.5,'bunch')]}
 ];
@@ -835,7 +851,7 @@ window.addEventListener('hashchange', () => { if (location.hash.startsWith('#/')
 /* ---------- Views ---------- */
 function homeCard(f){
   return `<article class="card farm hcard">
-    <div class="farm-img">${farmImg(f)}<span class="tag tag-dist">${f.dist} mi away</span></div>
+    <div class="farm-img">${farmImg(f)}</div>
     <div class="farm-body">
       <div class="top"><h3>${esc(f.name)}</h3><span class="yl">${esc(farmTag(f))}</span></div>
       <p class="desc">${esc(f.desc)}</p>
@@ -850,16 +866,13 @@ function viewHome(){
       <span class="live"><i></i>Direct-freight active</span>
       <h1 class="display">From Dirt to Door.<br><span class="g">Farmers Earn More.</span></h1>
       <p class="lede">Find farms rooted closest to you and get fresh harvests delivered direct. Real food from real people.</p>
-      <form class="hero-form" data-form="zip-home" novalidate>
-        <input class="field" name="zip" inputmode="numeric" maxlength="5" placeholder="Enter your zip code..." value="${esc(S.zip)}" aria-label="Zip code">
-        <button class="btn btn-amber" type="submit">Meet the Hands That Feed You</button>
-      </form>
+      <div class="hero-cta"><a class="btn btn-amber" href="#/farms">Meet the Hands That Feed You</a></div>
       <ul class="facts"><li>100% commission-free</li><li>Avg 14 mi transit</li><li>0% retail markup</li></ul>
     </div>
     <div class="tiles">${HERO_PICS.map(([src, alt]) => `<div class="tile">${pic(src, alt, true)}</div>`).join('')}</div>
   </section>
   <section class="band"><div class="wrap">
-    <div class="section-head"><div><h2>Nearby Family Farms</h2><p class="muted" style="margin:8px 0 0">Smart proximity routing surfaces the closest hands first.</p></div><a class="u-link" href="#/farms">Explore all farms →</a></div>
+    <div class="section-head"><div><h2>Nearby Family Farms</h2><p class="muted" style="margin:8px 0 0">Family farms from around Andover, all at the Andover Farmers Market.</p></div><a class="u-link" href="#/farms">Explore all farms →</a></div>
     <div class="farm-grid">${near.map(homeCard).join('')}</div>
   </div></section>
   <section class="stats" id="impact"><div class="wrap grid">
@@ -872,7 +885,7 @@ function viewHome(){
 function farmCard(f){
   const open = UI.expanded[f.id]; const shown = open ? f.products : f.products.slice(0, 3);
   return `<article class="card farm">
-    <div class="farm-img">${farmImg(f)}${farmTag(f) ? `<span class="tag tag-yield">${esc(farmTag(f))}</span>` : ''}<span class="tag tag-dist">${f.dist} mi</span>${f.mine ? '<span class="tag tag-mine">Your farm</span>' : ''}</div>
+    <div class="farm-img">${farmImg(f)}${farmTag(f) ? `<span class="tag tag-yield">${esc(farmTag(f))}</span>` : ''}${f.mine ? '<span class="tag tag-mine">Your farm</span>' : ''}</div>
     <div class="farm-body">
       <h3>${esc(f.name)}</h3><p class="loc">${esc(f.loc)}</p><p class="desc">${esc(f.desc)}</p>
       <p class="label">On sale now</p>
@@ -898,7 +911,7 @@ function viewFarms(){
 function viewCart(){
   const lines = cartLines(), t = calc(lines), u = me();
   const groups = t.farms.map(f => `<div class="group">
-      <div class="group-head"><h3>${esc(f.name)}</h3><span>${esc(f.loc)} · ${distFor(f)} mi</span></div>
+      <div class="group-head"><h3>${esc(f.name)}</h3><span>${esc(f.loc)}</span></div>
       ${lines.filter(l => l.farm.id === f.id).map(l => `<div class="line">
         <div class="nm">${esc(l.prod.name)}<small>${money(l.prod.price)}/${esc(l.prod.unit)}</small></div>
         <div class="qty"><button data-action="qty" data-d="-1" data-farm="${f.id}" data-prod="${l.prod.id}" aria-label="Decrease">−</button><span>${l.qty}</span><button data-action="qty" data-d="1" data-farm="${f.id}" data-prod="${l.prod.id}" aria-label="Increase">+</button></div>
@@ -1065,9 +1078,7 @@ function viewSignup(q){
 
 const INFO = {
   terms: {eyebrow:'Legal', title:'Terms of service', body:[['Orders','Orders are placed directly with each farm in your box. Jiksong coordinates freight and never takes a commission on the food itself.'],['Freight','Freight is charged per producer based on distance, and is shown before you order.'],['Cancellations','You can cancel an order until the farm starts packing it.']]},
-  privacy: {eyebrow:'Legal', title:'Privacy', body:[['What we keep','Your name, email, delivery address and order history, so farms know where to send your box.'],['What we share','Farms see your first name and delivery address for their items only.'],['Payments','We store only the brand, last four digits and expiry of your card.']]},
-  carriers: {eyebrow:'Community', title:'Carrier Network', body:[['Drive with Jiksong','Independent drivers run fixed regional loops between farms and city drop points. Routes are planned so vans never run empty.'],['Get in touch','Email carriers@jiksong.coop with your vehicle type and the region you cover.']]},
-  press: {eyebrow:'Community', title:'Press Kit', body:[['About','Jiksong (직송, “direct delivery”) is a co-op connecting city households with family farms within a day’s drive.'],['Contact','press@jiksong.coop']]}
+  privacy: {eyebrow:'Legal', title:'Privacy', body:[['What we keep','Your name, email, delivery address and order history, so farms know where to send your box.'],['What we share','Farms see your first name and delivery address for their items only.'],['Payments','We store only the brand, last four digits and expiry of your card.']]}
 };
 function viewInfo(k){
   const p = INFO[k];
@@ -1091,7 +1102,7 @@ function storyHTML(f){
     ${st.history.length ? `<p class="eyebrow st-label">A working history</p><ol class="st-time">${st.history.map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ol>` : ''}
     <p class="eyebrow st-label">Practices</p>
     <div class="st-prac">${st.practices.map(p => `<span>${esc(p)}</span>`).join('')}</div>
-    ${f.yield ? `<div class="st-yield"><p>Current yield</p><b>${esc(f.yield)}</b><span>${dist} miles from the JIKSONG hub.</span></div>` : `<div class="st-yield"><p>Growing practices</p><b>${esc(st.practices[0])}</b><span>Sold at the Andover Farmers Market · ${dist} miles from the JIKSONG hub.</span></div>`}
+    ${f.yield ? `<div class="st-yield"><p>Current yield</p><b>${esc(f.yield)}</b><span>${esc(f.loc)}</span></div>` : `<div class="st-yield"><p>Growing practices</p><b>${esc(st.practices[0])}</b><span>Sold at the Andover Farmers Market</span></div>`}
   </div>`;
 }
 
@@ -1169,7 +1180,6 @@ document.addEventListener('input', e => {
 
 /* ---------- Forms ---------- */
 const FORMS = {
-  'zip-home'(f){ const z = f.elements.zip.value.trim(); if (z && !zipOk(z)) return toast('Enter a 5-digit zip code.', true); S.zip = z; save(); go('/farms'); },
   login(f){
     const email = f.elements.email.value.trim().toLowerCase(), pw = f.elements.pw.value, u = S.users[email], box = $('#loginErr');
     if (!email || !pw){ box.innerHTML = '<div class="form-err">Enter your email and password.</div>'; return; }
