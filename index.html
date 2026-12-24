@@ -18,6 +18,7 @@ document.write('<base href="' + window.JK_BASE + '">');
 <meta name="application-name" content="JIKSONG">
 <meta name="apple-mobile-web-app-title" content="JIKSONG">
 <meta name="theme-color" content="#0B4A2E">
+<script>try{var t=localStorage.getItem("jk-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -107,8 +108,10 @@ html.locked,html.locked body{overflow:hidden}
 .mm-view{flex:none;font-size:13.5px;font-weight:600;color:var(--green)}
 .mm-logout{display:block;width:100%;margin-top:12px;height:50px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;background:none;color:var(--ink);font:600 15.5px var(--body);cursor:pointer}
 .mm-logout:hover{border-color:var(--ink)}
-.acct-icon{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--green);color:var(--on-green);text-decoration:none;transition:background .15s,box-shadow .15s}
-.acct-icon:hover{background:color-mix(in srgb,var(--green) 86%,#000)}
+.icon-btn{display:grid;place-items:center;width:46px;height:46px;flex:none;padding:0;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
+.icon-btn:hover{border-color:var(--green);color:var(--green)}
+.mm-list a span{display:inline-flex;align-items:center;gap:14px}
+.mm-ico{color:var(--green);flex:none}
 
 .mm-foot .btn{padding:17px}
 @media (min-width:861px){.mmenu{display:none!important}}
@@ -887,11 +890,18 @@ document.addEventListener('click', e => {
   go(t.pathname.slice(BASE.length - 1) + t.search);
 });
 
+const MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const SUN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : !!window.matchMedia?.('(prefers-color-scheme: dark)').matches; };
+function setTheme(t){ document.documentElement.dataset.theme = t; try { localStorage.setItem('jk-theme', t); } catch(e){} document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#1A120C' : '#0B4A2E'); renderNav(); }
+try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!document.documentElement.dataset.theme) renderNav(); }); } catch(e){}
 function renderNav(){
   const {path} = parse(); const u = me();
   const link = (h, label, extra = '') => `<a href="#${h}" class="${path === h || (h !== '/' && path.startsWith(h + '/')) ? 'active' : ''}">${label}${extra}</a>`;
   $('#nav').innerHTML = link('/farms', 'Farms');
-  $('#headCta').innerHTML = (u ? `<a class="acct-icon${path === '/profile' ? ' active' : ''}" href="#/profile" aria-label="Your profile" title="Your profile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>` : `<a class="btn btn-green" href="#/signup">Join JIKSONG</a>`) +
+  const dark = isDark();
+  $('#headCta').innerHTML = `<a class="icon-btn" href="#${u ? '/profile' : '/login'}" aria-label="${u ? 'My account' : 'Log in'}" title="${u ? 'My account' : 'Log in'}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>` +
+    `<button class="icon-btn" data-action="theme" aria-label="${dark ? 'Switch to light mode' : 'Switch to dark mode'}" title="${dark ? 'Light mode' : 'Dark mode'}">${dark ? SUN : MOON}</button>` +
     `<button class="menu-btn" data-action="menu" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   renderMobileMenu();
   fixLinks();
@@ -899,13 +909,13 @@ function renderNav(){
 function renderMobileMenu(){
   const {path} = parse(); const u = me();
   const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const item = (h, label, extra = '') => `<li><a href="#${h}"${path === h ? ' aria-current="page"' : ''}><span>${label}${extra}</span>${arrow}</a></li>`;
+  const item = (h, label, extra = '', icon = '') => `<li><a href="#${h}"${path === h ? ' aria-current="page"' : ''}><span>${icon}${label}${extra}</span>${arrow}</a></li>`;
+  const person = '<svg class="mm-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   $('#mmenu').innerHTML = `<div class="mm-top"><a class="logo" href="#/">JIKSONG</a><button class="mm-close" data-action="menuclose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
     <nav aria-label="Mobile"><ul class="mm-list">
       ${item('/', 'Home')}${item('/farms', 'Farms')}
-      ${u ? '' : item('/login', 'Log in')}
-    </ul></nav>
-    <div class="mm-foot">${u ? `<a class="btn btn-green wide" href="#/profile">Your profile</a>` : `<a class="btn btn-green wide" href="#/signup">Join JIKSONG</a>`}</div>`;
+      ${u ? item('/profile', 'My account', '', person) : item('/login', 'Log in', '', person)}
+    </ul></nav>`;
 }
 let menuReturn = null;
 function openMenu(){ const m = $('#mmenu'); renderMobileMenu(); fixLinks(m); m.hidden = false; menuReturn = document.activeElement; $('.menu-btn')?.setAttribute('aria-expanded', 'true'); m.querySelector('.mm-close').focus({preventScroll: true, focusVisible: false}); }
@@ -1143,6 +1153,7 @@ function storyHTML(f){
 /* ---------- Actions ---------- */
 const ACTIONS = {
   menu(){ openMenu(); },
+  theme(){ setTheme(isDark() ? 'light' : 'dark'); },
   menuclose(){ closeMenu(); },
   close: closeModal,
   google(el){
