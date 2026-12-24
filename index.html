@@ -74,11 +74,14 @@ button{font-family:inherit}
 
 /* Header */
 .site-head{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-.site-head .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.site-head .wrap{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:36px;height:84px}
 .logo{font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:-.045em;color:var(--green);text-decoration:none;justify-self:start}
-.nav-links{display:flex;gap:34px;align-items:center}
-.nav-links a,.nav-links button{background:none;border:0;padding:6px 0;font:500 16px var(--body);color:var(--ink);text-decoration:none;cursor:pointer;position:relative}
-.nav-links a.active{color:var(--green)}
+.nav-links{display:flex;gap:6px;align-items:center;justify-self:end}
+.nav-links{gap:30px!important}
+.nav-links a,.nav-links button{background:none;border:0;padding:8px 0;font:600 16px var(--body);color:var(--ink);text-decoration:none;cursor:pointer;position:relative;transition:color .15s}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--amber);transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--green)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
 .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--amber);color:var(--amber-ink);font-size:11px;font-weight:700;margin-left:6px;vertical-align:2px}
 .head-cta{justify-self:end;display:flex;gap:10px;align-items:center}
 .menu-btn{display:none;place-items:center;width:46px;height:46px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--ink);cursor:pointer;padding:0}
@@ -208,48 +211,6 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .page-head{margin-bottom:52px}
 .farms-list{margin-top:44px}
 
-/* Cart */
-.cart-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
-.cart-box{min-height:420px}
-.group{padding:28px 34px;border-bottom:1px solid var(--line)}
-.group:last-child{border-bottom:0}
-.group-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px}
-.group-head h3{font-size:21px;font-weight:700}
-.group-head span{font-size:13px;color:var(--muted)}
-.line{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:18px;padding:12px 0}
-.line .nm{font-weight:500}
-.line .nm small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px}
-.qty button{background:none;border:0;width:34px;height:34px;font-size:18px;cursor:pointer;color:var(--ink);border-radius:999px}
-.qty span{min-width:26px;text-align:center;font-weight:600}
-.line .tot{font-weight:700;min-width:70px;text-align:right}
-.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:4px}
-.x:hover{color:var(--danger)}
-.summary h3{font-size:25px;font-weight:700;margin-bottom:22px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
-.row b{font-weight:700}
-.row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:18px;font-size:21px;font-weight:700;font-family:var(--display)}
-.ship-to{font-size:14px;color:var(--muted);margin:18px 0 0}
-.ledger{background:var(--green);color:#fff;border-radius:30px;padding:34px;margin-top:26px}
-.ledger .eyebrow{color:#fff;opacity:.8;font-size:12px;margin-bottom:18px}
-.ledger .row{padding:9px 0;font-size:17px}
-
-/* Orders */
-.order{padding:30px 34px;margin-bottom:24px}
-.order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.order-top h3{font-size:22px;font-weight:700}
-.status{display:inline-block;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:color-mix(in srgb,var(--green) 13%,transparent);color:var(--green)}
-.status.cancel{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.steps li{font-size:12.5px;font-weight:600;color:var(--muted)}
-.steps li::before{content:"";display:block;height:6px;border-radius:999px;background:var(--line);margin-bottom:8px}
-.steps li.on{color:var(--ink)}
-.steps li.on::before{background:var(--green)}
-.o-items{list-style:none;padding:0;margin:0 0 20px;columns:2;column-gap:40px}
-.o-items li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;break-inside:avoid;color:var(--muted)}
-.o-items b{color:var(--ink);font-weight:600}
-.order-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);padding-top:18px}
-.order-foot .acts{display:flex;gap:10px}
 
 /* Profile */
 .p-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:52px}
@@ -392,7 +353,7 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
   .cart-grid{grid-template-columns:1fr}
 }
 @media (max-width:860px){
-  .site-head .wrap{grid-template-columns:1fr auto;height:72px}
+  .site-head .wrap{grid-template-columns:1fr auto;gap:12px;height:72px}
   .nav-links{display:none}
   .menu-btn{display:grid}
   .head-cta .btn{padding:11px 18px;font-size:14px}
@@ -416,13 +377,45 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 
 /* Sign-in */
 .btn-google{background:#fff;color:#1f1f1f;border:1px solid #DADCE0;padding:15px 22px;font-weight:600}
-.btn-google:hover{background:#F8F9FA}
+.btn-google:hover{background:#fff;border-color:var(--green)}
 .btn-google svg{flex:none}
 .or{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .hint{margin:6px 0 0 8px;font-size:13px;color:var(--muted)}
 .field[readonly]{background:var(--soft);color:var(--muted)}
 .btn[disabled].btn-google{background:#fff;color:#777}
+
+
+/* Saved farms */
+.demo-box{margin-top:28px;padding:18px 20px;border:1.5px dashed var(--line);border-radius:20px}
+.demo-box p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+.demo-box b{color:var(--ink)}
+.save-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid color-mix(in srgb,var(--green) 35%,transparent);border-radius:50%;background:transparent;color:var(--green);cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
+.save-btn:hover{border-color:var(--green)}
+.save-btn:active{transform:scale(.92)}
+.save-btn.on{background:transparent;border-color:#D9463B;color:#D9463B}
+.name-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.name-row .save-btn{margin-top:-4px}
+.name-row h3{min-width:0}
+.hcard .yl{display:block;margin-bottom:6px}
+.hcard .name-row{margin-bottom:12px}
+.st-save{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 18px;font-weight:600;color:var(--muted)}
+.prods li .price{font-weight:600;white-space:nowrap}
+.prods li .price small{font-weight:500;color:var(--muted);font-size:13px}
+.saved-card,.danger-card{margin-top:24px}
+.saved-list{list-style:none;margin:0;padding:0}
+.saved-list li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.saved-list li:last-child{border-bottom:0;padding-bottom:0}
+.saved-img{flex:none;width:72px;height:72px;border-radius:16px;overflow:hidden}
+.saved-img img,.saved-img .farm-ph{width:100%;height:100%;object-fit:cover}
+.saved-txt{flex:1;min-width:0}
+.saved-txt b{display:block;font-size:17px}
+.saved-txt span{color:var(--muted);font-size:14px}
+.saved-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.danger-card .muted{margin:0 0 18px}
+.btn-danger{background:var(--danger);color:#fff;border-color:transparent}
+.dlg-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media (max-width:560px){.saved-list li{flex-wrap:wrap}.saved-acts{width:100%;justify-content:flex-start}}
 
 /* Responsive fixes */
 @media (max-width:640px){.wrap.hero{padding-top:36px;padding-bottom:64px}}
@@ -455,8 +448,7 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .ledger .row b{white-space:nowrap}
 @media (max-width:1000px){
   .tiles{width:100%}
-  .hcard .top{flex-direction:column;align-items:flex-start;gap:4px}
-  .hcard .yl{order:-1;font-size:12px}
+  .hcard .yl{font-size:12px}
 }
 @media (min-width:641px) and (max-width:1000px){.band .farm-grid>:nth-child(3){display:none}}
 @media (max-width:640px){
@@ -639,21 +631,20 @@ const KEY = 'jiksong-prototype-v1';
 let memStore = null;
 function seed(){
   return {
-    users: {'ada@example.com': {name:'Ada Ferreira', email:'ada@example.com', pw:hash('harvest123'), zip:'01810', city:'Andover, MA', phone:'(978) 555-0102', address:'12 Elm St, Andover MA 01810', notes:'Leave with doorman, apt 3B', since:2024, cards:[{brand:'Visa', last4:'4821', exp:'08/28'}], mode:'customer', farm:null}},
-    session: null, remember: true, cart: [], orders: {}, zip: ''
+    users: {'ada@example.com': {name:'Ada Ferreira', email:'ada@example.com', pw:hash('harvest123'), city:'Andover, MA', zip:'01810', phone:'(978) 555-0102', since:2024, saved:['gaouette']}},
+    session: null, remember: true
   };
 }
 function load(){ try { const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw); } catch(e){} return memStore; }
 let S = load() || seed();
-function save(){ memStore = S; try { localStorage.setItem(KEY, JSON.stringify(REMOTE ? {cart: S.cart, zip: S.zip, remember: S.remember, users: {}, orders: {}, session: null} : S)); } catch(e){} }
+function save(){ memStore = S; try { localStorage.setItem(KEY, JSON.stringify(REMOTE ? {remember: S.remember, users: {}, session: null} : S)); } catch(e){} }
 try { if (S.session && !S.remember && !sessionStorage.getItem('jk-live')) { S.session = null; save(); } } catch(e){}
-S.cart = (S.cart || []).filter(c => !['marrow', 'wildkiln', 'oakridge', 'stoneworks', 'riverbend'].includes(c.farm));
-const UI = {expanded: {}, showPay: false, farmDraft: null};
+delete S.cart; delete S.orders; delete S.zip;
+const UI = {expanded: {}};
 /* ---------- Firebase mode ---------- */
 // REMOTE is set when firebase-config.js has keys; otherwise the site runs in browser-only demo mode.
-const REMOTE = (window.JIKSONG_FIREBASE && window.JIKSONG_FIREBASE.apiKey) ? {api: null, ready: false, failed: false, farms: [], farmOrders: [], unsub: []} : null;
+const REMOTE = (window.JIKSONG_FIREBASE && window.JIKSONG_FIREBASE.apiKey) ? {api: null, ready: false, failed: false} : null;
 let PENDING = null;
-const userFarmId = u => 'u-' + (u.uid || hash(u.email));
 function authMsg(e){
   const c = e && e.code || '';
   return ({
@@ -681,9 +672,6 @@ function commitMe(){
   const {uid, ...data} = me();
   return api.saveProfile(S.session, data).catch(e => { console.error(e); toast('Couldn’t save to your account. Check your connection and try again.', true); throw e; });
 }
-function farmDoc(u){
-  return {...(u.farm || {}), ownerKey: S.session, ownerName: u.name, farmId: userFarmId(u)};
-}
 function setBusy(el, on, label){
   const b = el && (el.matches('button') ? el : el.querySelector('button[type=submit]')); if (!b) return;
   if (on){ b.dataset.label = b.textContent; b.textContent = label || 'One moment…'; b.disabled = true; }
@@ -692,11 +680,10 @@ function setBusy(el, on, label){
 window.jkRemoteFailed = () => { if (!REMOTE) return; REMOTE.failed = true; REMOTE.ready = true; render(true); };
 window.jkRemoteConnect = api => {
   REMOTE.api = api;
-  api.watchFarms(list => { REMOTE.farms = list; const {path} = parse(); if ((path === '/' || path === '/farms' || path === '/cart') && !document.activeElement?.matches('input,textarea,select') && !$('#modal').classList.contains('open')) render(true); });
   api.onAuth(async user => {
-    REMOTE.unsub.forEach(f => { try { f(); } catch(e){} }); REMOTE.unsub = [];
     if (!user){
-      const was = S.session; S.session = null; S.users = {}; S.orders = {}; REMOTE.farmOrders = []; REMOTE.ready = true; UI.farmDraft = null;
+      const was = S.session; S.session = null; S.users = {}; REMOTE.ready = true;
+      if (PENDING?.deleted){ PENDING = null; toast('Your account has been deleted.'); go('/'); return; }
       if (was){ toast('Logged out.'); if (parse().path === '/profile') go('/'); else render(true); } else render(true);
       return;
     }
@@ -704,18 +691,16 @@ window.jkRemoteConnect = api => {
     try { profile = await api.loadProfile(user.uid); } catch(e){ console.error(e); }
     if (!profile){
       isNew = true;
-      const zip = PENDING?.zip || '';
-      profile = {name: PENDING?.name || user.name || user.email.split('@')[0], email: user.email, zip, city: zip ? cityFor(zip) : '', phone: '', address: '', notes: '', since: new Date().getFullYear(), cards: [], mode: PENDING?.farmer ? 'farmer' : 'customer', farm: null};
+      profile = {name: PENDING?.name || user.name || user.email.split('@')[0], email: user.email, city: '', zip: '', phone: '', since: new Date().getFullYear(), saved: []};
       try { await api.saveProfile(user.uid, profile); } catch(e){ console.error(e); }
-    } else if (PENDING?.farmer && profile.mode !== 'farmer'){ profile.mode = 'farmer'; api.saveProfile(user.uid, {mode: 'farmer'}).catch(() => {}); }
-    S.users = {[user.uid]: {...profile, uid: user.uid}}; S.session = user.uid; S.orders[user.uid] ||= [];
-    REMOTE.unsub.push(api.watchOrders(user.uid, list => { S.orders[user.uid] = list.sort((a, b) => b.ts - a.ts); const {path} = parse(); if ((path === '/orders' || path === '/profile') && !document.activeElement?.matches('input,textarea,select')) render(true); }));
-    REMOTE.unsub.push(api.watchFarmOrders(user.uid, list => { REMOTE.farmOrders = list; if (parse().path === '/profile' && me()?.mode === 'farmer' && !document.activeElement?.matches('input,textarea,select')) render(true); }));
+    }
+    S.users = {[user.uid]: {...profile, saved: profile.saved || [], uid: user.uid}}; S.session = user.uid;
     REMOTE.ready = true;
     const p = PENDING; PENDING = null;
     if (p){
       const first = profile.name.split(' ')[0];
-      { toast(isNew ? `Welcome to JIKSONG, ${first}.` : `Welcome back, ${first}.`); go(p.farmer ? '/profile' : (p.next || '/farms')); }
+      if (p.saveFarm) toggleSaved(p.saveFarm, true, true);
+      toast(isNew ? `Welcome to JIKSONG, ${first}.` : `Welcome back, ${first}.`); go(p.next || '/farms');
     } else render(true);
   });
 };
@@ -723,54 +708,30 @@ function googleButton(label){
   return `<button type="button" class="btn btn-google wide" data-action="google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${label}</button><div class="or"><span>or</span></div>`;
 }
 function viewLoading(){ return `<section class="page"><div class="wrap"><div class="card empty"><h3>Loading your account…</h3><p>This only takes a moment.</p></div></div></section>`; }
-if (REMOTE){ S.users = {}; S.orders = {}; S.session = null; }
+if (REMOTE){ S.users = {}; S.session = null; }
 
 
 const me = () => (S.session && S.users[S.session]) || null;
-const cartCount = () => S.cart.reduce((a, c) => a + c.qty, 0);
-function cityFor(zip){
-  return ({'01810': 'Andover, MA', '01845': 'North Andover, MA', '01844': 'Methuen, MA', '01826': 'Dracut, MA', '01876': 'Tewksbury, MA', '01864': 'North Reading, MA', '01887': 'Wilmington, MA'})[zip] || 'ZIP ' + zip;
-}
-function activeZip(){ return S.zip || me()?.zip || '01810'; }
-function allFarms(){
-  const src = REMOTE ? REMOTE.farms : Object.values(S.users).filter(u => u.farm).map(u => ({...u.farm, ownerKey: u.email, ownerName: u.name, farmId: userFarmId(u)}));
-  const extra = src.filter(f => f.published && f.products?.length).map(f => ({...f, id: f.farmId, owner: f.ownerKey, base: 6, art: 'greens', farmer: f.ownerName, since: new Date().getFullYear(), mine: S.session === f.ownerKey,
-    practices: ['New on Jiksong'], story: [f.desc || 'A new family farm on Jiksong.']}));
-  return FARMS.concat(extra);
-}
+function allFarms(){ return FARMS; }
 function distFor(f){ return f.base; }
 const sortedFarms = () => allFarms().map(f => ({...f, dist: distFor(f)})).sort((a, b) => a.dist - b.dist);
 const findFarm = id => allFarms().find(f => f.id === id);
 
-/* ---------- Cart ---------- */
-function cartLines(){
-  return S.cart.map(c => { const f = findFarm(c.farm); const p = f && f.products.find(x => x.id === c.prod); return f && p ? {farm:f, prod:p, qty:c.qty} : null; }).filter(Boolean);
-}
-function calc(lines){
-  const subtotal = lines.reduce((a, l) => a + l.prod.price * l.qty, 0);
-  const farms = [...new Map(lines.map(l => [l.farm.id, l.farm])).values()];
-  const freight = farms.reduce((a, f) => a + 1.5 + 0.12 * distFor(f), 0);
-  const avg = farms.length ? farms.reduce((a, f) => a + distFor(f), 0) / farms.length : 0;
-  return {subtotal, freight: Math.round(freight * 100) / 100, total: subtotal + Math.round(freight * 100) / 100, producers: farms.length, farms, miles: farms.length ? Math.round(1500 - avg) : 0, items: lines.reduce((a, l) => a + l.qty, 0)};
-}
-function addToCart(farmId, prodId, qty = 1, quiet = false){
-  const f = findFarm(farmId); if (!f) return false;
-  const p = f.products.find(x => x.id === prodId); if (!p) return false;
-  const producers = new Set(S.cart.map(c => c.farm));
-  if (!producers.has(farmId) && producers.size >= 5){ if (!quiet) toast(`Your box holds 5 producers. Remove one to add ${f.name}.`, true); return false; }
-  const ex = S.cart.find(c => c.farm === farmId && c.prod === prodId);
-  if (ex) ex.qty += qty; else S.cart.push({farm: farmId, prod: prodId, qty});
-  save(); renderNav();
-  if (!quiet) toast(`Added ${p.name} to your box.`);
-  return true;
+/* ---------- Saved farms ---------- */
+const isSaved = id => !!me()?.saved?.includes(id);
+const heart = on => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.8c0 5.7-7.5 10.3-7.5 10.3z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const saveBtn = (f, cls = '') => { const on = isSaved(f.id), label = on ? 'Remove ' + esc(f.name) + ' from saved farms' : 'Save ' + esc(f.name); return `<button class="save-btn${cls ? ' ' + cls : ''}${on ? ' on' : ''}" data-action="savefarm" data-farm="${f.id}" aria-pressed="${on}" aria-label="${label}" title="${on ? 'Saved' : 'Save farm'}">${heart(on)}</button>`; };
+function toggleSaved(id, forceOn, quiet){
+  const u = me(), f = findFarm(id); if (!u || !f) return;
+  const on = forceOn ?? !isSaved(id);
+  u.saved = on ? [...new Set([...(u.saved || []), id])] : (u.saved || []).filter(x => x !== id);
+  commitMe().catch(() => {});
+  document.querySelectorAll(`.save-btn[data-farm="${id}"]`).forEach(b => b.outerHTML = saveBtn(f));
+  document.querySelectorAll('.st-save span').forEach(t => t.textContent = on ? 'Saved to your profile' : 'Save this farm');
+  if (parse().path === '/profile' && !$('#modal').classList.contains('open')) render(true);
+  if (!quiet) toast(on ? `Saved ${f.name}.` : `Removed ${f.name} from saved farms.`);
 }
 
-/* ---------- Orders ---------- */
-const STEPS = ['Harvesting', 'Packed', 'In transit', 'Delivered'];
-function stepOf(o){ if (o.cancelled) return -1; const m = (Date.now() - o.ts) / 60000; return m < 1 ? 0 : m < 2 ? 1 : m < 4 ? 2 : 3; }
-const myOrders = () => (me() && S.orders[S.session]) || [];
-
-/* ---------- Toast & modal ---------- */
 let toastT;
 function toast(msg, bad){ const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', 2800); }
 function openModal(html){ $('#dialog').innerHTML = `<button class="close" data-action="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>` + html; $('#modal').classList.add('open'); document.documentElement.classList.add('locked'); $('#modal').setAttribute('aria-hidden', 'false'); fixLinks($('#dialog')); $('#dialog .close').focus({preventScroll: true, focusVisible: false}); }
@@ -807,21 +768,21 @@ document.addEventListener('click', e => {
 });
 
 function renderNav(){
-  const {path} = parse(); const u = me(); const n = cartCount();
+  const {path} = parse(); const u = me();
   const link = (h, label, extra = '') => `<a href="#${h}" class="${path === h ? 'active' : ''}">${label}${extra}</a>`;
-  $('#nav').innerHTML = link('/farms', 'Farms') + link('/cart', 'Cart', n ? `<span class="badge">${n}</span>` : '') + link('/orders', 'Orders');
+  $('#nav').innerHTML = link('/farms', 'Farms');
   $('#headCta').innerHTML = (u ? `<a class="btn btn-green" href="#/profile">Hi, ${esc(u.name.split(' ')[0])}</a>` : `<a class="btn btn-green" href="#/signup">Join JIKSONG</a>`) +
     `<button class="menu-btn" data-action="menu" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
   renderMobileMenu();
   fixLinks();
 }
 function renderMobileMenu(){
-  const {path} = parse(); const u = me(); const n = cartCount();
+  const {path} = parse(); const u = me();
   const arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const item = (h, label, extra = '') => `<li><a href="#${h}"${path === h ? ' aria-current="page"' : ''}><span>${label}${extra}</span>${arrow}</a></li>`;
   $('#mmenu').innerHTML = `<div class="mm-top"><a class="logo" href="#/">JIKSONG</a><button class="mm-close" data-action="menuclose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
     <nav aria-label="Mobile"><ul class="mm-list">
-      ${item('/', 'Home')}${item('/farms', 'Farms')}${item('/cart', 'Cart', n ? `<span class="badge">${n}</span>` : '')}${item('/orders', 'Orders')}
+      ${item('/', 'Home')}${item('/farms', 'Farms')}
       ${u ? item('/profile', 'Profile') : item('/login', 'Log in')}
     </ul></nav>
     <div class="mm-foot">${u ? `<p class="muted">Signed in as ${esc(u.name)}</p><button class="btn btn-outline wide" data-action="logout">Log Out</button>` : `<a class="btn btn-green wide" href="#/signup">Join JIKSONG</a>`}</div>`;
@@ -832,8 +793,8 @@ function closeMenu(){ const m = $('#mmenu'); if (m.hidden) return; m.hidden = tr
 
 function render(keepScroll){
   const {path, q} = parse();
-  const views = {'/': viewHome, '/impact': viewHome, '/farms': viewFarms, '/cart': viewCart, '/orders': viewOrders, '/profile': viewProfile, '/login': viewLogin, '/signup': viewSignup};
-  if (REMOTE && !REMOTE.ready && (path === '/profile' || path === '/orders')){ $('#app').innerHTML = viewLoading(); renderNav(); closeMenu(); return; }
+  const views = {'/': viewHome, '/impact': viewHome, '/farms': viewFarms, '/profile': viewProfile, '/login': viewLogin, '/signup': viewSignup};
+  if (REMOTE && !REMOTE.ready && path === '/profile'){ $('#app').innerHTML = viewLoading(); renderNav(); closeMenu(); return; }
   if (path === '/profile' && !me()){ toast('Log in to see your profile.'); go('/login?next=/profile'); return; }
   const v = views[path] || (INFO[path.slice(1)] ? () => viewInfo(path.slice(1)) : viewNotFound);
   const y = window.scrollY;
@@ -843,7 +804,7 @@ function render(keepScroll){
   if (keepScroll) window.scrollTo(0, y);
   else if (path === '/impact') requestAnimationFrame(() => document.getElementById('impact')?.scrollIntoView());
   else window.scrollTo(0, 0);
-  document.title = 'JIKSONG — ' + ({'/farms':'Farms','/cart':'Cart','/orders':'Orders','/profile':'Profile','/login':'Log in','/signup':'Join'}[path] || 'From Dirt to Door');
+  document.title = 'JIKSONG — ' + ({'/farms':'Farms','/profile':'Profile','/login':'Log in','/signup':'Join'}[path] || 'From Dirt to Door');
 }
 window.addEventListener('popstate', () => render(false));
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#/')){ history.replaceState(null, '', url(location.hash.slice(1))); render(false); } });
@@ -853,7 +814,8 @@ function homeCard(f){
   return `<article class="card farm hcard">
     <div class="farm-img">${farmImg(f)}</div>
     <div class="farm-body">
-      <div class="top"><h3>${esc(f.name)}</h3><span class="yl">${esc(farmTag(f))}</span></div>
+      <span class="yl">${esc(farmTag(f))}</span>
+      <div class="name-row"><h3>${esc(f.name)}</h3>${saveBtn(f)}</div>
       <p class="desc">${esc(f.desc)}</p>
       <ul class="plist">${f.products.slice(0, 3).map(p => `<li><span>${esc(p.name)}</span><b>${money(p.price)}</b></li>`).join('')}</ul>
       <button class="btn btn-outline wide" data-action="story" data-farm="${f.id}">Explore Farmer Story →</button>
@@ -885,11 +847,11 @@ function viewHome(){
 function farmCard(f){
   const open = UI.expanded[f.id]; const shown = open ? f.products : f.products.slice(0, 3);
   return `<article class="card farm">
-    <div class="farm-img">${farmImg(f)}${farmTag(f) ? `<span class="tag tag-yield">${esc(farmTag(f))}</span>` : ''}${f.mine ? '<span class="tag tag-mine">Your farm</span>' : ''}</div>
+    <div class="farm-img">${farmImg(f)}${farmTag(f) ? `<span class="tag tag-yield">${esc(farmTag(f))}</span>` : ''}</div>
     <div class="farm-body">
-      <h3>${esc(f.name)}</h3><p class="loc">${esc(f.loc)}</p><p class="desc">${esc(f.desc)}</p>
-      <p class="label">On sale now</p>
-      <ul class="prods">${shown.map(p => `<li><div><strong>${esc(p.name)}</strong><span>${money(p.price)}/${esc(p.unit)}</span></div><button class="btn btn-amber btn-sm" data-action="add" data-farm="${f.id}" data-prod="${p.id}">Add to Cart</button></li>`).join('')}</ul>
+      <div class="name-row"><h3>${esc(f.name)}</h3>${saveBtn(f)}</div><p class="loc">${esc(f.loc)}</p><p class="desc">${esc(f.desc)}</p>
+      <p class="label">At the stall</p>
+      <ul class="prods">${shown.map(p => `<li><strong>${esc(p.name)}</strong><b class="price">${money(p.price)}<small>/${esc(p.unit)}</small></b></li>`).join('')}</ul>
       ${f.products.length > 3 ? `<button class="more" data-action="more" data-farm="${f.id}">${open ? 'Show less' : '+' + (f.products.length - 3) + ' more'}</button>` : ''}
       <div class="spacer"></div>
       <button class="btn btn-outline wide" data-action="story" data-farm="${f.id}">Explore Farmer Story</button>
@@ -908,168 +870,62 @@ function viewFarms(){
   </div></section>`;
 }
 
-function viewCart(){
-  const lines = cartLines(), t = calc(lines), u = me();
-  const groups = t.farms.map(f => `<div class="group">
-      <div class="group-head"><h3>${esc(f.name)}</h3><span>${esc(f.loc)}</span></div>
-      ${lines.filter(l => l.farm.id === f.id).map(l => `<div class="line">
-        <div class="nm">${esc(l.prod.name)}<small>${money(l.prod.price)}/${esc(l.prod.unit)}</small></div>
-        <div class="qty"><button data-action="qty" data-d="-1" data-farm="${f.id}" data-prod="${l.prod.id}" aria-label="Decrease">−</button><span>${l.qty}</span><button data-action="qty" data-d="1" data-farm="${f.id}" data-prod="${l.prod.id}" aria-label="Increase">+</button></div>
-        <div class="tot">${money(l.prod.price * l.qty)}</div>
-        <button class="x" data-action="remove" data-farm="${f.id}" data-prod="${l.prod.id}" aria-label="Remove ${esc(l.prod.name)}">×</button>
-      </div>`).join('')}
-    </div>`).join('');
-  const shipTo = u ? (u.address ? esc(u.address) : 'ZIP ' + esc(u.zip)) : '';
-  return `<section class="page"><div class="wrap">
-    <div class="page-head"><p class="eyebrow">Cart</p><h1 class="page-title">Your Freight Box</h1><p class="lede">Up to 5 regional producers per box. Full price transparency, always.</p></div>
-    <div class="cart-grid">
-      <div class="card cart-box">${lines.length ? groups : `<div class="empty" style="padding-top:110px"><h3>Your box is empty.</h3><p>Start with a nearby harvest.</p><a class="btn btn-green" href="#/farms">Browse farms</a></div>`}</div>
-      <div>
-        <div class="card pad summary">
-          <h3>Order Summary</h3>
-          <div class="row"><span class="muted">Subtotal (${t.items} item${t.items === 1 ? '' : 's'})</span><b>${money(t.subtotal)}</b></div>
-          <div class="row"><span class="muted">Direct freight</span><b>${money(t.freight)}</b></div>
-          <div class="row total"><span>Total</span><span>${money(t.total)}</span></div>
-          <button class="btn btn-green wide" style="margin-top:24px;padding:18px" data-action="checkout" ${lines.length ? '' : 'disabled'}>Order Direct</button>
-          ${lines.length && u ? `<p class="ship-to">Delivering to ${shipTo}. <a class="link" href="#/profile">Change</a></p>` : ''}
-          ${lines.length && !u ? `<p class="ship-to">You’ll log in before your order is placed.</p>` : ''}
-        </div>
-        <div class="ledger">
-          <p class="eyebrow">Transparency ledger</p>
-          <div class="row"><span>To farmers, direct</span><b>${money(t.subtotal)} (100%)</b></div>
-          <div class="row"><span>Middleman markup</span><b>$0.00</b></div>
-          <div class="row"><span>Regional producers</span><b>${t.producers} / 5</b></div>
-          <div class="row"><span>Transit miles saved</span><b>${fmt(t.miles)} mi</b></div>
-        </div>
-      </div>
-    </div>
-  </div></section>`;
-}
-
-function orderCard(o){
-  const s = stepOf(o);
-  return `<article class="card order">
-    <div class="order-top"><div><h3>Order ${esc(o.id)}</h3><span class="muted">${new Date(o.ts).toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'})} · ${o.producers} producer${o.producers === 1 ? '' : 's'}</span></div>
-      <span class="status ${s < 0 ? 'cancel' : ''}">${s < 0 ? 'Cancelled' : STEPS[s]}</span></div>
-    ${s >= 0 ? `<ol class="steps">${STEPS.map((x, i) => `<li class="${i <= s ? 'on' : ''}">${x}</li>`).join('')}</ol>` : ''}
-    <ul class="o-items">${o.items.map(i => `<li><span><b>${esc(i.name)}</b> × ${i.qty}<br><small>${esc(i.farmName)}</small></span><span>${money(i.price * i.qty)}</span></li>`).join('')}</ul>
-    <div class="order-foot"><div><b>${money(o.total)}</b> <span class="muted">· ${money(o.subtotal)} to farmers · ${fmt(o.miles)} mi saved</span></div>
-      <div class="acts">${s === 0 ? `<button class="btn btn-outline btn-sm" data-action="cancel" data-id="${o.id}">Cancel order</button>` : ''}<button class="btn btn-green btn-sm" data-action="reorder" data-id="${o.id}">Reorder</button></div></div>
-  </article>`;
-}
-function viewOrders(){
-  const u = me(), list = myOrders();
-  const body = !u ? `<div class="card empty"><h3>Log in to see your orders.</h3><p>Your harvest history is saved to your account.</p><a class="btn btn-green" href="#/login?next=/orders">Log In</a></div>`
-    : list.length ? list.map(orderCard).join('')
-    : `<div class="card empty"><h3>No orders yet.</h3><p>Your first direct-freight order will land here.</p><a class="btn btn-green" href="#/farms">Browse farms</a></div>`;
-  return `<section class="page"><div class="wrap narrow">
-    <div class="page-head"><p class="eyebrow">Orders</p><h1 class="page-title">Harvest history</h1><p class="lede">Every direct-freight order you've placed with regional farms.</p></div>
-    ${body}
-  </div></section>`;
-}
-
-function impact(){
-  const os = myOrders().filter(o => !o.cancelled);
-  return {spent: os.reduce((a, o) => a + o.subtotal, 0), count: os.length, farms: new Set(os.flatMap(o => o.items.map(i => i.farm))).size, miles: os.reduce((a, o) => a + o.miles, 0)};
-}
 function viewProfile(){
-  const u = me(), farmer = u.mode === 'farmer';
+  const u = me(), saved = (u.saved || []).map(findFarm).filter(Boolean);
   return `<section class="page"><div class="wrap narrow">
     <div class="p-head"><div><p class="eyebrow">Profile</p><h1 class="page-title">${esc(u.name)}</h1><p class="lede" style="font-size:18px">Member since ${u.since}${u.city ? ' · ' + esc(u.city) : ''}</p></div>
-      <div class="p-actions"><button class="btn btn-outline btn-sm" data-action="logout">Log Out</button><div class="seg" role="group" aria-label="Account mode"><button class="${farmer ? '' : 'on'}" data-action="mode" data-mode="customer" aria-pressed="${!farmer}">Customer Mode</button><button class="${farmer ? 'on' : ''}" data-action="mode" data-mode="farmer" aria-pressed="${farmer}">Farmer Mode</button></div></div></div>
-    ${farmer ? farmerPanel(u) : customerPanel(u)}
+      <div class="p-actions"><button class="btn btn-outline btn-sm" data-action="logout">Log Out</button></div></div>
+    <form data-form="profile" novalidate><div class="p-grid">
+      <div class="card pad"><h2>Personal Details</h2>
+        <div class="fgroup"><label class="label" for="pf-name">Full name</label><input class="field" id="pf-name" name="name" autocomplete="name" value="${esc(u.name)}"></div>
+        <div class="fgroup"><label class="label" for="pf-email">Email</label><input class="field" id="pf-email" name="email" type="email" autocomplete="email" value="${esc(u.email)}"${REMOTE ? ' readonly aria-describedby="pf-email-note"' : ''}>${REMOTE ? '<p class="hint" id="pf-email-note">Linked to how you sign in.</p>' : ''}</div>
+        <div class="fgroup" style="margin:0"><label class="label" for="pf-phone">Phone (optional)</label><input class="field" id="pf-phone" name="phone" type="tel" autocomplete="tel" value="${esc(u.phone)}" placeholder="(555) 555-0100"></div>
+      </div>
+      <div class="card pad"><h2>Where you live</h2>
+        <div class="fgroup"><label class="label" for="pf-city">Town or city</label><input class="field" id="pf-city" name="city" autocomplete="address-level2" value="${esc(u.city)}" placeholder="Andover, MA"></div>
+        <div class="fgroup" style="margin:0"><label class="label" for="pf-zip">Zip code</label><input class="field" id="pf-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(u.zip)}" placeholder="01810"></div>
+      </div>
+    </div>
+    <div class="save-row"><button class="btn btn-green" type="submit">Save Changes</button></div></form>
+    <div class="card pad saved-card"><h2>Saved farms</h2>
+      ${saved.length ? `<ul class="saved-list">${saved.map(f => `<li><div class="saved-img">${farmImg(f)}</div><div class="saved-txt"><b>${esc(f.name)}</b><span>${esc(f.loc)}</span></div>
+          <div class="saved-acts"><button class="btn btn-outline btn-sm" data-action="story" data-farm="${f.id}">View farm</button><button class="btn-ghost" data-action="savefarm" data-farm="${f.id}" aria-label="Remove ${esc(f.name)} from saved farms">Remove</button></div></li>`).join('')}</ul>`
+        : `<p class="muted" style="margin:0 0 18px">You haven’t saved any farms yet. Tap Save on a farm to keep it here.</p><a class="btn btn-green btn-sm" href="#/farms">Browse farms</a>`}
+    </div>
+    <div class="card pad danger-card"><h2>Delete account</h2><p class="muted">This permanently deletes your profile and saved farms. It can’t be undone.</p>
+      <button class="btn btn-danger btn-sm" data-action="deleteask">Delete my account</button></div>
   </div></section>`;
-}
-function customerPanel(u){
-  const im = impact(), recent = myOrders().slice(0, 3);
-  return `<form data-form="profile" novalidate><div class="p-grid">
-    <div class="card pad"><h2>Personal Details</h2>
-      <div class="fgroup"><label class="label" for="pf-name">Full name</label><input class="field" id="pf-name" name="name" value="${esc(u.name)}"></div>
-      <div class="fgroup"><label class="label" for="pf-email">Email</label><input class="field" id="pf-email" name="email" type="email" value="${esc(u.email)}"${REMOTE ? ' readonly aria-describedby="pf-email-note"' : ''}>${REMOTE ? '<p class="hint" id="pf-email-note">Linked to how you sign in.</p>' : ''}</div>
-      <div class="fgroup" style="margin:0"><label class="label" for="pf-phone">Phone</label><input class="field" id="pf-phone" name="phone" value="${esc(u.phone)}" placeholder="(555) 555-0100"></div>
-    </div>
-    <div class="card pad"><h2>Saved Delivery Locations</h2>
-      <div class="fgroup"><label class="label" for="pf-addr">Primary address</label><input class="field" id="pf-addr" name="address" value="${esc(u.address)}" placeholder="Street, city, state, zip"></div>
-      <div class="fgroup"><label class="label" for="pf-notes">Delivery notes</label><input class="field" id="pf-notes" name="notes" value="${esc(u.notes)}" placeholder="Buzzer, doorman, gate code"></div>
-      <div class="fgroup" style="margin:0"><label class="label" for="pf-zip">Zip code</label><input class="field" id="pf-zip" name="zip" inputmode="numeric" maxlength="5" value="${esc(u.zip)}"></div>
-    </div>
-    <div class="card pad"><h2>Payment Methods</h2>
-      ${u.cards.length ? u.cards.map((c, i) => `<div class="paycard"><div><b>${esc(c.brand)} ending ${esc(c.last4)}</b><small>Expires ${esc(c.exp)}</small></div><button type="button" class="x" data-action="rmcard" data-i="${i}" aria-label="Remove card ending ${esc(c.last4)}">×</button></div>`).join('') : '<p class="muted">No payment methods saved.</p>'}
-      ${UI.showPay ? `<div class="pay-form" id="payForm">
-        <div class="fgroup"><label class="label" for="pc-num">Card number</label><input class="field" id="pc-num" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242"></div>
-        <div class="two"><div><label class="label" for="pc-exp">Expiry</label><input class="field" id="pc-exp" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp"></div><div><label class="label" for="pc-cvc">CVC</label><input class="field" id="pc-cvc" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc"></div></div>
-        <p class="err" id="payErr"></p>
-        <div style="display:flex;gap:10px;margin-top:10px"><button type="button" class="btn btn-green btn-sm" data-action="savecard">Save card</button><button type="button" class="btn btn-outline btn-sm" data-action="paytoggle">Cancel</button></div>
-      </div>` : `<button type="button" class="btn-ghost" data-action="paytoggle" style="margin-top:12px">+ Add payment method</button>`}
-    </div>
-    <div class="card pad"><h2>Impact History</h2>
-      <div class="stat-grid">
-        <div class="stat hl"><small>Direct to farmers</small><b>${money(im.spent).replace('.00', '')}</b></div>
-        <div class="stat"><small>Orders placed</small><b>${im.count}</b></div>
-        <div class="stat"><small>Regional farms</small><b>${im.farms}</b></div>
-        <div class="stat"><small>Miles saved</small><b>${fmt(im.miles)}</b></div>
-      </div>
-    </div>
-    <div class="card pad full"><div class="recent-head"><h2>Recent orders</h2><a class="btn-ghost" href="#/orders" style="text-decoration:none">View all →</a></div>
-      ${recent.length ? recent.map(o => `<div class="row" style="border-bottom:1px solid var(--line);padding:12px 0"><span><b>${esc(o.id)}</b> <span class="muted">· ${new Date(o.ts).toLocaleDateString('en-US', {month:'short', day:'numeric'})} · ${stepOf(o) < 0 ? 'Cancelled' : STEPS[stepOf(o)]}</span></span><b>${money(o.total)}</b></div>`).join('') : '<p class="muted" style="margin:0">No orders yet. Your direct-freight harvest history will show up here.</p>'}
-    </div>
-  </div>
-  <div class="save-row"><button class="btn btn-green" type="submit">Save Changes</button></div></form>`;
-}
-function farmerPanel(u){
-  const d = UI.farmDraft || (UI.farmDraft = u.farm ? JSON.parse(JSON.stringify(u.farm)) : {name:'', loc:'', desc:'', yield:'Seasonal', products:[{id:'p0', name:'', price:'', unit:''}], published:false});
-  const myId = userFarmId(u);
-  let sold = 0, revenue = 0;
-  const pool = REMOTE ? REMOTE.farmOrders : Object.values(S.orders).flat();
-  for (const o of pool) if (!o.cancelled) for (const i of o.items) if (i.farm === myId){ sold += i.qty; revenue += i.price * i.qty; }
-  return `<div class="p-grid">
-    <form class="card pad full" data-form="farm" novalidate><h2>Your farm listing</h2>
-      <div class="p-grid" style="gap:0 20px">
-        <div class="fgroup"><label class="label" for="ff-name">Farm name</label><input class="field" id="ff-name" name="name" value="${esc(d.name)}" placeholder="Hollow Creek Farm"></div>
-        <div class="fgroup"><label class="label" for="ff-loc">Location</label><input class="field" id="ff-loc" name="loc" value="${esc(d.loc)}" placeholder="Orange County, NY"></div>
-        <div class="fgroup"><label class="label" for="ff-desc">One-line description</label><input class="field" id="ff-desc" name="desc" value="${esc(d.desc)}" placeholder="Pasture-raised eggs and greens."></div>
-        <div class="fgroup"><label class="label" for="ff-yield">Yield</label><select class="field" id="ff-yield" name="yield">${['Seasonal','High','Limited'].map(y => `<option ${d.yield === y ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
-      </div>
-      <p class="label" style="margin-top:6px">Products on sale</p>
-      <div id="prows">${d.products.map(p => `<div class="prow"><input class="field" data-k="name" value="${esc(p.name)}" placeholder="Product name" aria-label="Product name"><input class="field" data-k="price" inputmode="decimal" value="${esc(p.price)}" placeholder="Price" aria-label="Price in dollars"><input class="field" data-k="unit" value="${esc(p.unit)}" placeholder="Unit (lb, dozen)" aria-label="Unit"><button type="button" class="x" data-action="rmprod" data-id="${p.id}" aria-label="Remove product">×</button></div>`).join('')}</div>
-      <button type="button" class="btn-ghost" data-action="addprod">+ Add product</button>
-      <p class="err" id="farmErr"></p>
-      <div class="save-row" style="gap:12px;flex-wrap:wrap">${u.farm?.published ? `<button type="button" class="btn btn-outline" data-action="unpublish">Unpublish</button><a class="btn btn-outline" href="#/farms">View on Farms</a>` : ''}<button class="btn btn-green" type="submit">${u.farm?.published ? 'Update listing' : 'Publish listing'}</button></div>
-    </form>
-    <div class="card pad"><h2>Sales</h2><div class="stat-grid"><div class="stat hl"><small>Paid to you</small><b>${money(revenue)}</b></div><div class="stat"><small>Items sold</small><b>${sold}</b></div></div></div>
-    <div class="card pad"><h2>Listing status</h2><p class="muted" style="margin:0">${u.farm?.published ? `Live on the Farms page as <b style="color:var(--ink)">${esc(u.farm.name)}</b>. Customers pay you directly; Jiksong takes no commission.` : 'Not published yet. Add at least one product and publish to appear on the Farms page.'}</p></div>
-  </div>`;
 }
 
 function viewLogin(q){
-  const farmer = q.farmer === '1';
   return `<section class="auth"><div class="auth-form"><div class="auth-inner">
-    <p class="eyebrow">${farmer ? 'Farmer login' : 'Welcome back'}</p>
-    <h1 class="page-title">${farmer ? 'Log in to your farm.' : 'Log in to your table.'}</h1>
-    <p class="lede">${farmer ? 'Manage your listing and see what’s sold.' : 'Pick up where you left off with your local farms.'}</p>
+    <p class="eyebrow">Welcome back</p>
+    <h1 class="page-title">Log in to your table.</h1>
+    <p class="lede">Pick up where you left off with your local farms.</p>
     <div id="loginErr"></div>
     ${googleButton('Continue with Google')}
-    <form data-form="login" data-next="${esc(q.next || '')}" data-farmer="${farmer ? 1 : ''}" novalidate>
+    <form data-form="login" data-next="${esc(q.next || '')}" novalidate>
       <div class="fgroup"><label class="label" for="li-email">Email address</label><input class="field" id="li-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div class="fgroup"><label class="label" for="li-pw">Password</label><input class="field" id="li-pw" name="pw" type="password" autocomplete="current-password" placeholder="••••••••"></div>
       <div class="auth-meta"><label><input type="checkbox" name="remember" checked> Remember me</label><button type="button" class="link" data-action="forgot" style="font-size:14px">Forgot my password</button></div>
       <button class="btn btn-green wide" type="submit" style="padding:18px">Log In</button>
     </form>
     <p class="auth-alt">New to Jiksong? <a class="link" href="#/signup${q.next ? '?next=' + encodeURIComponent(q.next) : ''}">Sign up</a></p>
-    ${REMOTE ? '' : `<p class="demo">Demo account: ada@example.com / harvest123 <button class="link" data-action="demo" style="font-size:13.5px">Fill it in</button></p>`}
+    ${REMOTE ? '' : `<div class="demo-box"><p><b>Just looking?</b> Try the demo account: ada@example.com / harvest123</p><button class="btn btn-outline wide" data-action="demologin">Log in as demo user</button></div>`}
   </div></div></section>`;
 }
 function viewSignup(q){
   return `<section class="auth"><div class="auth-form"><div class="auth-inner">
     <p class="eyebrow">Join Jiksong</p>
     <h1 class="page-title">Taste the truth.</h1>
-    <p class="lede">Create an account to order straight from the family farms at the Andover Farmers Market.</p>
+    <p class="lede">Create an account to save your favorite family farms from the Andover Farmers Market.</p>
     <div id="signupErr"></div>
     ${googleButton('Sign up with Google')}
     <form data-form="signup" data-next="${esc(q.next || '')}" novalidate>
       <div class="fgroup"><label class="label" for="su-name">Full name</label><input class="field" id="su-name" name="name" autocomplete="name" placeholder="Ada Ferreira"><p class="err" data-err="name"></p></div>
       <div class="fgroup"><label class="label" for="su-email">Email address</label><input class="field" id="su-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><p class="err" data-err="email"></p></div>
       <div class="fgroup"><label class="label" for="su-pw">Password</label><input class="field" id="su-pw" name="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters"><p class="err" data-err="pw"></p></div>
+      <div class="fgroup"><label class="label" for="su-pw2">Confirm password</label><input class="field" id="su-pw2" name="pw2" type="password" autocomplete="new-password" placeholder="Type it again"><p class="err" data-err="pw2"></p></div>
       <button class="btn btn-amber wide" type="submit" style="padding:18px">Join JIKSONG</button>
     </form>
     <p class="auth-alt">Already have an account? <a class="link" href="#/login${q.next ? '?next=' + encodeURIComponent(q.next) : ''}">Log in</a></p>
@@ -1077,8 +933,8 @@ function viewSignup(q){
 }
 
 const INFO = {
-  terms: {eyebrow:'Legal', title:'Terms of service', body:[['Orders','Orders are placed directly with each farm in your box. Jiksong coordinates freight and never takes a commission on the food itself.'],['Freight','Freight is charged per producer based on distance, and is shown before you order.'],['Cancellations','You can cancel an order until the farm starts packing it.']]},
-  privacy: {eyebrow:'Legal', title:'Privacy', body:[['What we keep','Your name, email, delivery address and order history, so farms know where to send your box.'],['What we share','Farms see your first name and delivery address for their items only.'],['Payments','We store only the brand, last four digits and expiry of your card.']]}
+  terms: {eyebrow:'Legal', title:'Terms of service', body:[['What JIKSONG is','JIKSONG lists family farms from the Andover Farmers Market so you can see what they grow and what it costs. You buy directly from each farm at its stall.'],['Prices','Prices come from the farms and can change with the season. The farm’s price at the market is the one that counts.'],['Your account','You can update your details or delete your account at any time from your profile.']]},
+  privacy: {eyebrow:'Legal', title:'Privacy', body:[['What we keep','Your name, email, optional phone number, where you live, and the farms you save.'],['What we share','Nothing. Farms don’t see your account details.'],['Deleting your data','Delete your account from your profile and we remove your profile and saved farms.']]}
 };
 function viewInfo(k){
   const p = INFO[k];
@@ -1095,8 +951,9 @@ function storyHTML(f){
   <div class="st-body">
     ${st.quote ? `<blockquote class="st-quote"><p>“${esc(st.quote)}”</p><footer>— ${esc(st.quoteBy || st.farmer + ', founded ' + st.founded)}</footer></blockquote>` : ''}
     ${st.links?.length ? `<div class="st-links">${st.links.map(([l, u]) => `<a class="btn btn-outline btn-sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>` : ''}
-    <div class="card st-harvest"><p class="eyebrow">Available harvest</p><h3>Add a yield to your cart</h3>
-      <ul class="prods${f.products.length > 6 ? ' clamp' : ''}">${f.products.map((p, i) => `<li${i >= 6 ? ' class="extra"' : ''}><div><strong>${esc(p.name)}</strong><span>${money(p.price)} / ${esc(p.unit)}</span></div><button class="btn btn-amber btn-sm" data-action="add" data-farm="${f.id}" data-prod="${p.id}">Add to Cart</button></li>`).join('')}</ul>${f.products.length > 6 ? `<button class="more" data-action="morestory" data-n="${f.products.length - 6}">Show all ${f.products.length} items</button>` : ''}</div>
+    <div class="st-save"><span>${isSaved(f.id) ? 'Saved to your profile' : 'Save this farm'}</span>${saveBtn(f)}</div>
+    <div class="card st-harvest"><p class="eyebrow">Available harvest</p><h3>At the market stall</h3>
+      <ul class="prods${f.products.length > 6 ? ' clamp' : ''}">${f.products.map((p, i) => `<li${i >= 6 ? ' class="extra"' : ''}><strong>${esc(p.name)}</strong><b class="price">${money(p.price)}<small>/${esc(p.unit)}</small></b></li>`).join('')}</ul>${f.products.length > 6 ? `<button class="more" data-action="morestory" data-n="${f.products.length - 6}">Show all ${f.products.length} items</button>` : ''}</div>
     ${f.gallery?.length ? `<p class="eyebrow st-label">From the market stall</p><div class="st-gallery">${f.gallery.map((g, i) => `<button class="st-shot" data-action="shot" data-farm="${f.id}" data-i="${i}" aria-label="View photo: ${esc(g.cap)}"><img src="${g.src}" alt="${esc(g.cap)}" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
     ${st.chapters.length ? `<div class="st-chapters">${st.chapters.map(([t, p], i) => `<section class="st-ch"><span class="st-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div></section>`).join('')}</div>` : ''}
     ${st.history.length ? `<p class="eyebrow st-label">A working history</p><ol class="st-time">${st.history.map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ol>` : ''}
@@ -1107,12 +964,6 @@ function storyHTML(f){
 }
 
 /* ---------- Actions ---------- */
-function luhn(n){ let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--){ let d = +n[i]; if (alt){ d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; }
-function readFarmDraft(){
-  const form = $('[data-form="farm"]'); if (!form || !UI.farmDraft) return;
-  ['name','loc','desc','yield'].forEach(k => UI.farmDraft[k] = form.elements[k].value.trim());
-  UI.farmDraft.products = [...form.querySelectorAll('.prow')].map((row, i) => ({id: UI.farmDraft.products[i]?.id || 'p' + Date.now() + i, name: row.querySelector('[data-k=name]').value.trim(), price: row.querySelector('[data-k=price]').value.trim(), unit: row.querySelector('[data-k=unit]').value.trim()}));
-}
 const ACTIONS = {
   menu(){ openMenu(); },
   menuclose(){ closeMenu(); },
@@ -1121,7 +972,7 @@ const ACTIONS = {
     if (!REMOTE) return toast('Google sign-in turns on once Firebase is connected. Use email for now.');
     const api = remoteApi(); if (!api) return;
     const form = $('[data-form=login],[data-form=signup]'), {q} = parse();
-    PENDING = {next: form?.dataset.next || q.next || '', farmer: !!form?.dataset.farmer};
+    PENDING = {next: form?.dataset.next || q.next || '', saveFarm: q.save || ''};
     setBusy(el, true, 'Opening Google…');
     api.signInGoogle().catch(e => { PENDING = null; if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') { const box = $('#loginErr') || $('#signupErr'); if (box) box.innerHTML = `<div class="form-err">${esc(authMsg(e))}</div>`; else toast(authMsg(e), true); } }).finally(() => setBusy(el, false));
   },
@@ -1129,54 +980,31 @@ const ACTIONS = {
   shot(el){ const f = findFarm(el.dataset.farm); if (f) openShot(f, +el.dataset.i); },
   shotnav(el){ if (SHOT.f) openShot(SHOT.f, (SHOT.i + +el.dataset.d + SHOT.f.gallery.length) % SHOT.f.gallery.length); },
   shotclose(){ closeShot(); },
-  logout(){ closeMenu(); if (REMOTE){ remoteApi()?.signOut(); return; } S.session = null; save(); UI.farmDraft = null; toast('Logged out.'); const {path} = parse(); if (path === '/profile') go('/'); else render(true); },
-  add(el){ if (addToCart(el.dataset.farm, el.dataset.prod) && parse().path === '/cart') render(true); },
+  logout(){ closeMenu(); if (REMOTE){ remoteApi()?.signOut(); return; } S.session = null; save(); toast('Logged out.'); const {path} = parse(); if (path === '/profile') go('/'); else render(true); },
   more(el){ UI.expanded[el.dataset.farm] = !UI.expanded[el.dataset.farm]; $('#farmGrid').innerHTML = farmGrid().grid; },
   story(el){ const f = findFarm(el.dataset.farm); if (f){ openModal(storyHTML(f)); $('#dialog').classList.add('story'); } },
-  qty(el){ const c = S.cart.find(x => x.farm === el.dataset.farm && x.prod === el.dataset.prod); if (!c) return; c.qty += +el.dataset.d; if (c.qty <= 0) S.cart = S.cart.filter(x => x !== c); save(); render(true); },
-  remove(el){ S.cart = S.cart.filter(x => !(x.farm === el.dataset.farm && x.prod === el.dataset.prod)); save(); render(true); },
-  checkout(){
-    const lines = cartLines(); if (!lines.length) return;
-    if (!me()){ toast('Log in to place your order.'); go('/login?next=/cart'); return; }
-    const t = calc(lines);
-    const o = {id: 'JK-' + Math.random().toString(36).slice(2, 7).toUpperCase(), ts: Date.now(), items: lines.map(l => ({farm: l.farm.id, farmName: l.farm.name, prod: l.prod.id, name: l.prod.name, price: l.prod.price, unit: l.prod.unit, qty: l.qty})), subtotal: t.subtotal, freight: t.freight, total: t.total, producers: t.producers, miles: t.miles};
+  savefarm(el){
+    if (!me()){ const {path} = parse(); closeModal(); toast('Log in to save farms.'); go(`/login?next=${encodeURIComponent(path)}&save=${encodeURIComponent(el.dataset.farm)}`); return; }
+    toggleSaved(el.dataset.farm);
+  },
+  deleteask(){
+    openModal(`<div class="dialog-body"><p class="eyebrow">Delete account</p><h2 style="font-size:30px;margin-bottom:10px">Delete your account?</h2><p class="muted">Your profile and saved farms will be removed for good. This can’t be undone.</p><div id="delErr"></div><div class="dlg-acts"><button class="btn btn-outline" data-action="close">Keep my account</button><button class="btn btn-danger" data-action="deleteaccount">Delete account</button></div></div>`);
+  },
+  deleteaccount(el){
     if (REMOTE){
-      const api = remoteApi(); if (!api) return; const u = me(), btn = $('[data-action=checkout]');
-      Object.assign(o, {uid: S.session, cancelled: false, farmIds: t.farms.map(f => f.id), farmOwners: [...new Set(t.farms.map(f => f.owner).filter(Boolean))],
-        customer: {name: u.name, email: u.email, phone: u.phone || '', address: u.address || '', notes: u.notes || '', zip: u.zip || ''}});
-      setBusy(btn, true, 'Placing order…');
-      api.placeOrder(o).then(() => { S.cart = []; save(); toast(`Order ${o.id} placed. ${money(t.subtotal)} goes straight to your farmers.`); go('/orders'); })
-        .catch(e => { console.error(e); setBusy(btn, false); toast('Couldn’t place your order. Check your connection and try again.', true); });
+      const api = remoteApi(); if (!api) return; setBusy(el, true, 'Deleting…'); PENDING = {deleted: true};
+      api.deleteAccount(S.session).catch(e => { PENDING = null; setBusy(el, false); $('#delErr').innerHTML = `<div class="form-err">${e.code === 'auth/requires-recent-login' ? 'For your security, log out and log back in, then delete your account.' : 'Couldn’t delete your account. Try again.'}</div>`; });
       return;
     }
-    (S.orders[S.session] ||= []).unshift(o); S.cart = []; save();
-    toast(`Order ${o.id} placed. ${money(t.subtotal)} goes straight to your farmers.`); go('/orders');
+    delete S.users[S.session]; S.session = null; save(); closeModal(); toast('Your account has been deleted.'); go('/');
   },
-  cancel(el){ const o = myOrders().find(x => x.id === el.dataset.id); if (o && stepOf(o) === 0){ if (REMOTE){ const api = remoteApi(); if (!api) return; api.cancelOrder(o.id).then(() => toast(`Order ${o.id} cancelled.`)).catch(() => toast('Couldn’t cancel this order. Try again.', true)); return; } o.cancelled = true; save(); toast(`Order ${o.id} cancelled.`); render(true); } else toast('This order is already being packed.', true); },
-  reorder(el){ const o = myOrders().find(x => x.id === el.dataset.id); if (!o) return; let added = 0, skipped = 0; for (const i of o.items){ if (addToCart(i.farm, i.prod, i.qty, true)) added++; else skipped++; } toast(skipped ? `Added ${added} item${added === 1 ? '' : 's'}. ${skipped} couldn’t be added.` : 'Items added to your box.', !!skipped && !added); go('/cart'); },
-  mode(el){ const u = me(); u.mode = el.dataset.mode; commitMe().catch(() => {}); UI.farmDraft = null; render(true); },
-  paytoggle(){ UI.showPay = !UI.showPay; render(true); if (UI.showPay) $('#pc-num')?.focus(); },
-  savecard(){
-    const num = $('#pc-num').value.replace(/\D/g, ''), exp = $('#pc-exp').value.trim(), cvc = $('#pc-cvc').value.trim(), err = $('#payErr');
-    if (num.length < 13 || num.length > 19 || !luhn(num)) return err.textContent = 'Check the card number. It should be 13–19 digits.';
-    const m = exp.match(/^(0[1-9]|1[0-2])\/(\d{2})$/); if (!m) return err.textContent = 'Enter the expiry as MM/YY.';
-    const now = new Date(), yy = now.getFullYear() % 100; if (+m[2] < yy || (+m[2] === yy && +m[1] < now.getMonth() + 1)) return err.textContent = 'This card has expired.';
-    if (!/^\d{3,4}$/.test(cvc)) return err.textContent = 'Enter the 3 or 4 digit CVC.';
-    const brand = num[0] === '4' ? 'Visa' : num[0] === '5' || num[0] === '2' ? 'Mastercard' : num[0] === '3' ? 'Amex' : 'Card';
-    me().cards.push({brand, last4: num.slice(-4), exp}); commitMe().catch(() => {}); UI.showPay = false; toast(`${brand} ending ${num.slice(-4)} saved.`); render(true);
-  },
-  rmcard(el){ const u = me(); const c = u.cards.splice(+el.dataset.i, 1)[0]; commitMe().catch(() => {}); toast(`${c.brand} ending ${c.last4} removed.`); render(true); },
-  addprod(){ readFarmDraft(); UI.farmDraft.products.push({id: 'p' + Date.now(), name: '', price: '', unit: ''}); render(true); },
-  rmprod(el){ readFarmDraft(); UI.farmDraft.products = UI.farmDraft.products.filter(p => p.id !== el.dataset.id); if (!UI.farmDraft.products.length) UI.farmDraft.products.push({id: 'p' + Date.now(), name: '', price: '', unit: ''}); render(true); },
-  unpublish(){ const u = me(); if (u.farm){ u.farm.published = false; commitMe().catch(() => {}); if (REMOTE) remoteApi()?.saveFarm(S.session, farmDoc(u)).catch(() => {}); UI.farmDraft = null; S.cart = S.cart.filter(c => c.farm !== userFarmId(u)); save(); toast('Listing unpublished.'); render(true); } },
+  demologin(){ const demo = seed().users['ada@example.com']; S.users['ada@example.com'] = {...demo, ...(S.users['ada@example.com'] || {}), pw: demo.pw, saved: S.users['ada@example.com']?.saved || demo.saved}; S.session = 'ada@example.com'; S.remember = true; save(); toast('Welcome back, Ada.'); go(parse().q.next || '/profile'); },
   demo(){ $('#li-email').value = 'ada@example.com'; $('#li-pw').value = 'harvest123'; },
   forgot(){
     openModal(`<div class="dialog-body"><p class="eyebrow">Reset password</p><h2 style="font-size:30px;margin-bottom:10px">Forgot your password?</h2><p class="muted">Enter your account email and we’ll send a reset link.</p><form data-form="forgot" novalidate><div class="fgroup"><input class="field" name="email" type="email" placeholder="you@example.com" aria-label="Email address" value="${esc($('#li-email')?.value || '')}"><p class="err" id="fgErr"></p></div><button class="btn btn-green" type="submit">Send reset link</button></form></div>`);
   }
 };
 document.addEventListener('click', e => { const a = e.target.closest('[data-action]'); if (!a) return; e.preventDefault(); ACTIONS[a.dataset.action]?.(a, e); });
-document.addEventListener('input', e => {
-});
 
 /* ---------- Forms ---------- */
 const FORMS = {
@@ -1185,72 +1013,60 @@ const FORMS = {
     if (!email || !pw){ box.innerHTML = '<div class="form-err">Enter your email and password.</div>'; return; }
     if (REMOTE){
       const api = remoteApi(); if (!api) return; box.innerHTML = '';
-      PENDING = {next: f.dataset.next || '', farmer: !!f.dataset.farmer}; setBusy(f, true, 'Logging in…');
+      PENDING = {next: f.dataset.next || '', saveFarm: parse().q.save || ''}; setBusy(f, true, 'Logging in…');
       api.signInEmail(email, pw, f.elements.remember.checked).catch(e => { PENDING = null; box.innerHTML = `<div class="form-err">${esc(authMsg(e))}</div>`; }).finally(() => setBusy(f, false));
       return;
     }
     if (!u || u.pw !== hash(pw)){ box.innerHTML = '<div class="form-err">That email and password don’t match an account. Check both, or reset your password.</div>'; return; }
     S.session = email; S.remember = f.elements.remember.checked; try { sessionStorage.setItem('jk-live', '1'); } catch(e){}
-    if (f.dataset.farmer) u.mode = 'farmer';
-    save(); toast(`Welcome back, ${u.name.split(' ')[0]}.`);
-    go(f.dataset.farmer ? '/profile' : (f.dataset.next || '/farms'));
+    u.saved ||= []; save(); if (parse().q.save) toggleSaved(parse().q.save, true, true); toast(`Welcome back, ${u.name.split(' ')[0]}.`);
+    go(f.dataset.next || '/farms');
   },
   signup(f){
     const v = k => f.elements[k].value.trim(); const errs = {};
     if (!v('name')) errs.name = 'Enter your full name.';
     if (!emailOk(v('email'))) errs.email = 'Enter a valid email address.'; else if (!REMOTE && S.users[v('email').toLowerCase()]) errs.email = 'An account with this email already exists. Log in instead.';
     if (f.elements.pw.value.length < 8) errs.pw = 'Use at least 8 characters.';
+    if (!f.elements.pw2.value) errs.pw2 = 'Type your password again.'; else if (f.elements.pw2.value !== f.elements.pw.value) errs.pw2 = 'Passwords don’t match.';
     f.querySelectorAll('[data-err]').forEach(p => p.textContent = errs[p.dataset.err] || '');
     if (Object.keys(errs).length) return f.elements[Object.keys(errs)[0]].focus();
     const email = v('email').toLowerCase();
     if (REMOTE){
       const api = remoteApi(); if (!api) return;
-      PENDING = {next: f.dataset.next || '', name: v('name')}; setBusy(f, true, 'Creating your account…');
+      PENDING = {next: f.dataset.next || '', name: v('name'), saveFarm: parse().q.save || ''}; setBusy(f, true, 'Creating your account…');
       api.signUpEmail(email, f.elements.pw.value, v('name')).catch(e => {
         PENDING = null; const m = authMsg(e), key = e.code === 'auth/email-already-in-use' || e.code === 'auth/invalid-email' ? 'email' : e.code === 'auth/weak-password' ? 'pw' : null;
         if (key) f.querySelector(`[data-err=${key}]`).textContent = m; else $('#signupErr').innerHTML = `<div class="form-err">${esc(m)}</div>`;
       }).finally(() => setBusy(f, false));
       return;
     }
-    S.users[email] = {name: v('name'), email, pw: hash(f.elements.pw.value), zip: '', city: '', phone: '', address: '', notes: '', since: new Date().getFullYear(), cards: [], mode: 'customer', farm: null};
-    S.session = email; S.remember = true; S.zip = ''; save();
+    S.users[email] = {name: v('name'), email, pw: hash(f.elements.pw.value), city: '', zip: '', phone: '', since: new Date().getFullYear(), saved: []};
+    S.session = email; S.remember = true; save(); if (parse().q.save) toggleSaved(parse().q.save, true, true);
     toast(`Welcome to JIKSONG, ${v('name').split(' ')[0]}.`); go(f.dataset.next || '/farms');
   },
   profile(f){
-    const u = me(), v = k => f.elements[k].value.trim();
+    const u = me(), v = k => (f.elements[k]?.value || '').trim();
     if (!v('name')) return toast('Name can’t be empty.', true);
     if (!emailOk(v('email'))) return toast('Enter a valid email address.', true);
     if (v('zip') && !zipOk(v('zip'))) return toast('Enter a 5-digit zip code, or leave it blank.', true);
     const newEmail = REMOTE ? u.email : v('email').toLowerCase();
     if (newEmail !== u.email){
       if (S.users[newEmail]) return toast('That email is already used by another account.', true);
-      delete S.users[u.email]; if (S.orders[u.email]){ S.orders[newEmail] = S.orders[u.email]; delete S.orders[u.email]; }
+      delete S.users[u.email];
       u.email = newEmail; S.users[newEmail] = u; S.session = newEmail;
     }
-    Object.assign(u, {name: v('name'), phone: v('phone'), address: v('address'), notes: v('notes'), zip: v('zip'), city: v('zip') ? cityFor(v('zip')) : ''});
+    Object.assign(u, {name: v('name'), phone: v('phone'), city: v('city'), zip: v('zip')});
     setBusy(f, true, 'Saving…');
-    commitMe().then(() => { if (REMOTE && u.farm) remoteApi()?.saveFarm(S.session, farmDoc(u)).catch(() => {}); toast('Changes saved.'); render(true); }).catch(() => setBusy(f, false));
-  },
-  farm(){
-    readFarmDraft(); const d = UI.farmDraft, err = $('#farmErr');
-    if (!d.name || !d.loc) return err.textContent = 'Add a farm name and location.';
-    const prods = d.products.filter(p => p.name || p.price || p.unit);
-    for (const p of prods){ if (!p.name || !p.unit || !(parseFloat(p.price) > 0)) return err.textContent = 'Each product needs a name, a price above $0, and a unit.'; }
-    if (!prods.length) return err.textContent = 'Add at least one product.';
-    me().farm = {name: d.name, loc: d.loc, desc: d.desc, yield: d.yield, products: prods.map(p => ({id: p.id, name: p.name, price: Math.round(parseFloat(p.price) * 100) / 100, unit: p.unit})), published: true};
-    const done = () => { UI.farmDraft = null; toast(`${d.name} is live on the Farms page.`); render(true); };
-    if (!REMOTE){ save(); return done(); }
-    const api = remoteApi(); if (!api) return;
-    Promise.all([commitMe(), api.saveFarm(S.session, farmDoc(me()))]).then(done).catch(() => toast('Couldn’t publish your listing. Try again.', true));
+    commitMe().then(() => { toast('Changes saved.'); render(true); }).catch(() => setBusy(f, false));
   },
   forgot(f){ const e = f.elements.email.value.trim(); if (!emailOk(e)) return $('#fgErr').textContent = 'Enter a valid email address.';
     if (REMOTE){ const api = remoteApi(); if (!api) return; setBusy(f, true, 'Sending…'); api.resetPassword(e).then(() => { closeModal(); toast(`If an account exists for ${e}, a reset link is on its way.`); }).catch(err => { setBusy(f, false); $('#fgErr').textContent = authMsg(err); }); return; }
     closeModal(); toast(`If an account exists for ${e}, a reset link is on its way.`); }
 };
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORMS[f.dataset.form]?.(f); });
-
-/* Keep order statuses moving while the orders page is open */
-setInterval(() => { const {path} = parse(); if ((path === '/orders' || path === '/profile') && myOrders().length && !document.activeElement?.matches('input,textarea,select')) render(true); }, 20000);
+// Some embedded previews block form submission, so run forms from the button and the Enter key too.
+document.addEventListener('click', e => { const b = e.target.closest('[data-form] button[type=submit]'); if (!b || b.disabled) return; e.preventDefault(); const f = b.closest('[data-form]'); FORMS[f.dataset.form]?.(f); }, true);
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing || !e.target.matches('[data-form] input:not([type=checkbox])')) return; e.preventDefault(); const f = e.target.closest('[data-form]'); FORMS[f.dataset.form]?.(f); });
 
 render(false);
 </script>
@@ -1277,12 +1093,7 @@ if (CFG && CFG.apiKey) {
       signOut: () => A.signOut(auth),
       async loadProfile(uid){ const d = await F.getDoc(F.doc(db, 'users', uid)); return d.exists() ? d.data() : null; },
       saveProfile: (uid, data) => F.setDoc(F.doc(db, 'users', uid), data, { merge: true }),
-      saveFarm: (uid, data) => F.setDoc(F.doc(db, 'farms', uid), data),
-      placeOrder: o => F.setDoc(F.doc(db, 'orders', o.id), { ...o, createdAt: F.serverTimestamp() }),
-      cancelOrder: id => F.updateDoc(F.doc(db, 'orders', id), { cancelled: true }),
-      watchOrders: (uid, cb) => F.onSnapshot(F.query(F.collection(db, 'orders'), F.where('uid', '==', uid)), s => cb(list(s)), e => console.error(e)),
-      watchFarmOrders: (uid, cb) => F.onSnapshot(F.query(F.collection(db, 'orders'), F.where('farmOwners', 'array-contains', uid)), s => cb(list(s)), e => console.error(e)),
-      watchFarms: cb => F.onSnapshot(F.query(F.collection(db, 'farms'), F.where('published', '==', true)), s => cb(list(s)), e => console.error(e)),
+      async deleteAccount(uid){ const u = auth.currentUser; if (!u) throw new Error('signed out'); await F.deleteDoc(F.doc(db, 'users', uid)); await A.deleteUser(u); },
       onAuth: cb => A.onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, email: u.email || '', name: u.displayName || '' } : null))
     });
   } catch (e) { console.error('Firebase failed to load', e); window.jkRemoteFailed(e); }
