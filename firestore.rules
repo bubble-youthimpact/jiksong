@@ -8,21 +8,31 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
-    // Farm page comments: anyone can read and post. Logged-out posts must be "Guest".
-    // Only the logged-in author can delete their own comment. Nobody can edit.
+    // Farm page comments: anonymous. Anyone can read and post.
+    // Only the browser that posted a comment holds its secret delete key, so only it can remove it.
     match /comments/{id} {
       allow read: if true;
-      allow create: if request.resource.data.keys().hasOnly(['farmId', 'name', 'text', 'uid', 'createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['farmId', 'text', 'hidden', 'createdAt'])
         && request.resource.data.farmId is string && request.resource.data.farmId.size() > 0 && request.resource.data.farmId.size() <= 60
         && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
-        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
-        && request.resource.data.createdAt == request.time
-        && (
-          (request.auth == null && request.resource.data.uid == null && request.resource.data.name == 'Guest')
-          || (request.auth != null && request.resource.data.uid == request.auth.uid)
-        );
-      allow update: if false;
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+        && request.resource.data.hidden == false
+        && request.resource.data.createdAt == request.time;
+      // "Delete" = hide the comment, allowed only with the matching secret key.
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden', 'deleteKey'])
+        && request.resource.data.hidden == true
+        && exists(/databases/$(database)/documents/commentKeys/$(id))
+        && request.resource.data.deleteKey == get(/databases/$(database)/documents/commentKeys/$(id)).data.key;
+      allow delete: if false;
+    }
+
+    // Secret delete keys: never readable. Can only be created together with a brand-new comment.
+    match /commentKeys/{id} {
+      allow read: if false;
+      allow create: if request.resource.data.keys().hasOnly(['key'])
+        && request.resource.data.key is string && request.resource.data.key.size() >= 32 && request.resource.data.key.size() <= 64
+        && !exists(/databases/$(database)/documents/comments/$(id))
+        && existsAfter(/databases/$(database)/documents/comments/$(id));
+      allow update, delete: if false;
     }
   }
 }

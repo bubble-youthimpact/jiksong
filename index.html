@@ -393,32 +393,65 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .farm-page .st-hero{height:460px}
 .farm-page .st-hero-txt{padding:0 48px 40px}
 .farm-page .st-body{padding:48px 48px 44px}
-.comments{margin-top:56px}
-.comments h2{font-size:30px;font-weight:700;margin-bottom:18px}
-.c-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-.c-text{border-radius:18px;resize:vertical;min-height:96px;font:16px/1.5 var(--body)}
-.c-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:14px}
-.c-as{display:flex;align-items:center;gap:12px;min-width:0}
-.c-who{display:flex;flex-direction:column;gap:2px;line-height:1.25}
-.c-who b{font-size:15px;color:var(--ink)}
-.c-who small{font-size:13.5px;color:var(--muted)}
-.c-who a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--green) 40%,transparent)}
-.c-who a:hover{text-decoration-color:var(--green)}
-.c-as .avatar{width:38px;height:38px}
-.c-post{height:44px;padding:0 24px}
+.comments{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px 36px 12px}
+.c-head{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.c-head h2{font-size:24px;font-weight:700;margin:0}
+.c-count{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 9px;border-radius:999px;background:var(--band);color:var(--muted);font-weight:700;font-size:13.5px}
+.c-count:empty{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.c-form{display:flex;gap:14px;align-items:flex-start;padding-bottom:24px}
+.c-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font:700 16px/1 var(--display)}
+.c-av-you{background:var(--band);color:var(--muted)}
+.c-box{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:20px;background:var(--field);transition:border-color .15s,box-shadow .15s}
+.c-box:focus-within{border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 10%,transparent)}
+.c-text{display:block;width:100%;border:0;background:none;resize:none;min-height:56px;padding:13px 16px 4px;font:16px/1.5 var(--body);color:var(--ink);outline:none;field-sizing:content;max-height:280px}
+.c-text::placeholder{color:var(--muted)}
+.c-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 8px 16px}
+.c-note{color:var(--muted);font-size:13px}
+.c-post{height:36px;padding:0 18px;border:0;border-radius:999px;background:var(--green);color:var(--on-green);font:600 14px var(--body);cursor:pointer;transition:background .15s}
+.c-post:hover{background:color-mix(in srgb,var(--green) 85%,#000)}
+.c-post:disabled{opacity:.6;cursor:default}
+.c-form .err{margin:8px 0 0}
 .c-form .err:empty{display:none}
-.avatar{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:15px}
-.avatar.guest{background:color-mix(in srgb,var(--ink) 18%,var(--bg));color:var(--ink)}
-.c-list{list-style:none;margin:26px 0 0;padding:0}
-.c-item{display:flex;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
-.c-body{flex:1;min-width:0}
-.c-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.c-meta span{color:var(--muted);font-size:13.5px}
-.c-body p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.c-del{margin-left:auto;background:none;border:0;padding:0;color:var(--muted);font:600 13px var(--body);cursor:pointer}
-.c-del:hover{color:var(--danger)}
-.c-empty{margin:22px 0 0}
-@media (max-width:640px){.farm-page .st-hero{height:280px}.farm-page .st-hero-txt{padding:0 22px 26px}.farm-page .st-body{padding:36px 22px 32px}.fp-card{border-radius:24px}.c-form{padding:18px}.c-post{width:100%}}
+.c-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.c-item{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.c-item:last-child{border-bottom:0}
+.c-main{flex:1;min-width:0}
+.c-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);min-height:22px}
+.c-meta b{color:var(--ink);font-size:15px;font-weight:600}
+.c-you{height:20px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);font-size:12px;font-weight:700;display:inline-flex;align-items:center}
+.c-dot{opacity:.6}
+.c-when{white-space:nowrap}
+.c-main p{margin:5px 0 0;font-size:15.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.c-del{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:30px;padding:0 12px;border:1.5px solid color-mix(in srgb,var(--danger) 35%,transparent);border-radius:999px;background:none;color:var(--danger);font:600 13px var(--body);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.c-del:hover{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 7%,transparent)}
+.c-del.confirm{background:var(--danger);border-color:var(--danger);color:#fff}
+@media (max-width:860px){.comments{padding:28px 26px 8px}}
+@media (max-width:640px){
+  .comments{margin-top:40px;padding:0;background:none;border:0;border-radius:0}
+  .c-head{margin-bottom:16px}.c-head h2{font-size:22px}
+  .c-av-you{display:none}
+  .c-form{padding-bottom:20px}
+  .c-item{gap:12px;padding:18px 0}
+  .c-av{width:34px;height:34px;font-size:14px}
+  .c-meta{font-size:13px;row-gap:2px}.c-meta b{font-size:14.5px}
+  .c-main p{font-size:15.5px}
+}
+@media (max-width:640px){
+  .farm-page .st-hero{height:300px;border-radius:22px}
+  .farm-page .st-hero-txt{padding:0 20px 24px}
+  .fp-card{border:0;border-radius:0;background:none;overflow:visible}
+  .farm-page .st-hero{overflow:hidden}
+  .farm-page .st-body{padding:32px 0 8px}
+  .farm-page .st-quote{padding-left:18px;margin-bottom:28px}
+  .farm-page .st-harvest{padding:20px 18px 8px;margin-bottom:36px}
+  .farm-page .st-ch{grid-template-columns:1fr;gap:4px}
+  .farm-page .st-n{font-size:22px}
+  .farm-page .st-chapters{gap:28px;margin-bottom:36px}
+  .farm-page .st-gallery{gap:8px;margin-bottom:36px}
+  .farm-page .st-prac{grid-template-columns:1fr}
+  .fp-back{margin-bottom:16px}
+}
 
 /* Saved farms */
 .demo-box{margin-top:28px;padding:18px 20px;border:1.5px dashed var(--line);border-radius:20px}
@@ -448,7 +481,11 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .prods li .price{font-weight:600;white-space:nowrap}
 .prods li .price small{font-weight:500;color:var(--muted);font-size:13px}
 .saved-card{margin-top:0}
-.acct-card{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
+.acct-card{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px 32px}
+.acct-card>div:first-child{flex:1;min-width:0}
+.acct-row{display:flex;justify-content:space-between;align-items:center;gap:16px 32px}
+.acct-row .muted{flex:1;min-width:0;margin:0}
+.acct-btn{flex:none;width:190px}
 .acct-card h2{margin-bottom:6px}
 .acct-card .muted{margin:0}
 .saved-list{list-style:none;margin:0;padding:0}
@@ -482,8 +519,9 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .saved-txt{display:block}
 .saved-txt span{display:block}
 @media (max-width:640px){.saved-acts .pbtn-soft{display:none}}
-@media (max-width:400px){.saved-card.pad{padding:24px 18px}.saved-img{width:48px;height:48px;border-radius:12px}.saved-open{gap:10px}.saved-txt span{font-size:13px}.saved-acts .icon-x{width:34px;height:34px}}
-@media (max-width:560px){.saved-list li{gap:8px}.saved-open{gap:12px}.saved-img{width:56px;height:56px;border-radius:14px}.saved-txt b{font-size:16px}.acct-card .pbtn,.save-row .pbtn{width:100%}}
+@media (max-width:400px){.saved-card.pad,.acct-card.pad{padding:24px 18px}.saved-img{width:48px;height:48px;border-radius:12px}.saved-open{gap:10px}.saved-txt span{font-size:13px}.saved-acts .icon-x{width:34px;height:34px}}
+@media (max-width:560px){.saved-list li{gap:8px}.saved-open{gap:12px}.saved-img{width:56px;height:56px;border-radius:14px}.saved-txt b{font-size:16px}.save-row .pbtn{width:100%}}
+@media (max-width:480px){.acct-card,.acct-row{flex-direction:column;align-items:stretch}.acct-btn{width:100%}}
 
 /* Responsive fixes */
 @media (max-width:640px){.wrap.hero{padding-top:36px;padding-bottom:64px}}
@@ -960,12 +998,12 @@ function viewProfile(){
     <div class="card pad saved-card"><h2>Saved farms</h2>
       ${saved.length ? `<ul class="saved-list">${saved.map(f => `<li><button class="saved-open" data-action="story" data-farm="${f.id}" aria-label="View ${esc(f.name)}"><span class="saved-img">${farmImg(f)}</span><span class="saved-txt"><b>${esc(f.name)}</b><span>${esc(f.loc)}</span></span></button>
           <div class="saved-acts"><button class="pbtn pbtn-soft" data-action="story" data-farm="${f.id}" aria-label="View ${esc(f.name)}">View farm<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-x" data-action="savefarm" data-farm="${f.id}" aria-label="Remove ${esc(f.name)} from saved farms" title="Remove"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div></li>`).join('')}</ul>`
-        : `<p class="muted" style="margin:0 0 18px">You haven’t saved any farms yet. Tap Save on a farm to keep it here.</p><a class="pbtn pbtn-soft" href="#/farms">Browse farms</a>`}
+        : `<div class="acct-row"><p class="muted">You haven’t saved any farms yet. Tap the heart on a farm to keep it here.</p><a class="pbtn pbtn-line acct-btn" href="#/farms">Browse farms</a></div>`}
     </div>
     <div class="card pad acct-card"><div><h2>Log out</h2><p class="muted">Signed in as ${esc(u.email)}.</p></div>
-      <button class="pbtn pbtn-line" data-action="logout">Log out</button></div>
-    <div class="card pad acct-card"><div><h2>Delete account</h2><p class="muted">Permanently deletes your profile, saved farms and comments. This can’t be undone.</p></div>
-      <button class="pbtn pbtn-danger" data-action="deleteask">Delete account</button></div>
+      <button class="pbtn pbtn-line acct-btn" data-action="logout">Log out</button></div>
+    <div class="card pad acct-card"><div><h2>Delete account</h2><p class="muted">Permanently deletes your profile and saved farms. This can’t be undone.</p></div>
+      <button class="pbtn pbtn-danger acct-btn" data-action="deleteask">Delete account</button></div>
   </div></section>`;
 }
 
@@ -1006,7 +1044,7 @@ function viewSignup(q){
 
 const INFO = {
   terms: {eyebrow:'Legal', title:'Terms of service', body:[['What JIKSONG is','JIKSONG lists family farms from the Andover Farmers Market so you can see what they grow and what it costs. You buy directly from each farm at its stall.'],['Prices','Prices come from the farms and can change with the season. The farm’s price at the market is the one that counts.'],['Your account','You can update your details or delete your account at any time from your profile.']]},
-  privacy: {eyebrow:'Legal', title:'Privacy', body:[['What we keep','Your name, email, optional phone number, where you live, and the farms you save.'],['Comments','Comments on farm pages are public. Logged-in comments show your name; logged-out comments show “Guest”.'],['What we share','Nothing else. Farms don’t see your account details.'],['Deleting your data','Delete your account from your profile and we remove your profile, saved farms and comments.']]}
+  privacy: {eyebrow:'Legal', title:'Privacy', body:[['What we keep','Your name, email, optional phone number, where you live, and the farms you save.'],['Comments','Comments on farm pages are public and anonymous. They aren’t linked to your account and don’t show your name.'],['What we share','Nothing else. Farms don’t see your account details.'],['Deleting your data','Delete your account from your profile and we remove your profile and saved farms.']]}
 };
 function viewInfo(k){
   const p = INFO[k];
@@ -1019,7 +1057,7 @@ function viewFarm(f){
     <a class="fp-back" href="#/farms"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>All farms</a>
     <article class="fp-card">${storyHTML(f)}</article>
     <section class="comments" aria-labelledby="c-title">
-      <h2 id="c-title">Comments</h2>
+      <div class="c-head"><h2 id="c-title">Comments</h2><span class="c-count" id="c-count">${countLabel(f.id)}</span></div>
       ${commentForm(f)}
       <div id="commentList">${commentList(f.id)}</div>
     </section>
@@ -1028,12 +1066,17 @@ function viewFarm(f){
 
 /* ---------- Comments ---------- */
 const COMMENTS = {}; let commentUnsub = null, commentFarm = null;
+/* Comments are anonymous. Each one gets a secret delete key that only the posting browser keeps. */
+const CKEY = 'jiksong-comment-keys'; let memKeys = {};
+function myKeys(){ try { return JSON.parse(localStorage.getItem(CKEY) || '{}'); } catch(e){ return memKeys; } }
+function setKey(id, key){ const k = myKeys(); if (key) k[id] = key; else delete k[id]; memKeys = k; try { localStorage.setItem(CKEY, JSON.stringify(k)); } catch(e){} }
+function newKey(){ const a = new Uint8Array(24); try { crypto.getRandomValues(a); } catch(e){ for (let i = 0; i < a.length; i++) a[i] = Math.random() * 256; } return [...a].map(x => x.toString(16).padStart(2, '0')).join(''); }
 const commentsFor = id => REMOTE ? COMMENTS[id] : (S.comments?.[id] || []);
 function watchComments(id){
   if (!REMOTE || !REMOTE.api || commentFarm === id) return;
   try { commentUnsub && commentUnsub(); } catch(e){}
   commentFarm = id;
-  commentUnsub = REMOTE.api.watchComments(id, list => { COMMENTS[id] = list; const box = $('#commentList'); if (box && commentFarm === id) box.innerHTML = commentList(id); });
+  commentUnsub = REMOTE.api.watchComments(id, list => { COMMENTS[id] = list; const box = $('#commentList'); if (box && commentFarm === id){ box.innerHTML = commentList(id); $('#c-count').textContent = countLabel(id); } });
 }
 function ago(ts){
   const m = Math.round((Date.now() - ts) / 60000);
@@ -1042,24 +1085,26 @@ function ago(ts){
   const d = Math.round(h / 24); if (d < 7) return d + 'd ago';
   return new Date(ts).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: new Date(ts).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
 }
+const countLabel = id => { const n = (commentsFor(id) || []).length; return n ? String(n) : ''; };
+const ANON = ['Radish','Carrot','Kale','Squash','Beet','Turnip','Leek','Pepper','Tomato','Pumpkin','Pear','Apple','Cabbage','Onion','Fennel','Melon','Basil','Plum','Corn','Garlic'];
+const ANON_BG = ['#0B4A2E','#2E7D4F','#C9851A','#B5552D','#6B4E9B','#2F6F8F','#8A5A2B','#A63F55'];
+const anonFor = id => { const h = parseInt(hash(id), 36) || 0, g = parseInt(hash('c:' + id), 36) || 0; return {name: 'Anonymous ' + ANON[h % ANON.length], bg: ANON_BG[g % ANON_BG.length]}; };
 function commentForm(f){
-  const u = me(), who = u ? u.name : 'Guest';
   return `<form class="c-form" data-form="comment" data-farm="${f.id}" novalidate>
-    <label class="label" for="c-text">Leave a comment about ${esc(f.name)}</label>
-    <textarea class="field c-text" id="c-text" name="text" rows="3" maxlength="1000" placeholder="Share a favorite item, a market visit, or a question for the farm"></textarea>
-    <div class="c-foot"><div class="c-as"><span class="avatar${u ? '' : ' guest'}" aria-hidden="true">${esc(who.trim().charAt(0).toUpperCase() || 'G')}</span><span class="c-who"><b>${esc(who)}</b>${u ? '<small>Your comment will be public</small>' : `<small><a href="#/login?next=${encodeURIComponent('/farms/' + f.id)}">Log in</a> to post with your name</small>`}</span></div>
-      <button class="pbtn pbtn-primary c-post" type="submit">Post</button></div>
+    <label class="sr-only" for="c-text">Leave a comment about ${esc(f.name)}</label>
+    <span class="c-av c-av-you" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <div class="c-box"><textarea class="c-text" id="c-text" name="text" rows="2" maxlength="1000" placeholder="Add a comment…"></textarea>
+      <div class="c-actions"><span class="c-note">Posted anonymously</span><button class="c-post" type="submit">Post</button></div></div>
     <p class="err" id="c-err"></p>
   </form>`;
 }
 function commentList(id){
   const list = commentsFor(id);
   if (!list || !list.length) return '';
-  const uid = S.session;
-  return `<ul class="c-list">${[...list].sort((a, b) => b.ts - a.ts).map(c => `<li class="c-item">
-      <span class="avatar${c.uid ? '' : ' guest'}" aria-hidden="true">${esc((c.name || 'G').trim().charAt(0).toUpperCase())}</span>
-      <div class="c-body"><div class="c-meta"><b>${esc(c.name || 'Guest')}</b><span>${ago(c.ts)}</span>${uid && c.uid === uid ? `<button class="c-del" data-action="delcomment" data-id="${esc(c.id)}" data-farm="${esc(id)}">Delete</button>` : ''}</div>
-      <p>${esc(c.text)}</p></div></li>`).join('')}</ul>`;
+  const keys = myKeys();
+  return `<ul class="c-list">${[...list].sort((a, b) => b.ts - a.ts).map(c => `<li class="c-item">${(a => `<span class="c-av" style="background:${a.bg}" aria-hidden="true">${a.name.split(' ')[1][0]}</span>
+      <div class="c-main"><div class="c-meta"><b>${a.name}</b>${keys[c.id] ? '<span class="c-you">You</span>' : ''}<span class="c-when"><span class="c-dot" aria-hidden="true">·</span> <time datetime="${new Date(c.ts).toISOString()}">${ago(c.ts)}</time></span></div>
+      <p>${esc(c.text)}</p>${keys[c.id] ? `<button class="c-del" data-action="delcomment" data-id="${esc(c.id)}" data-farm="${esc(id)}">Delete</button>` : ''}</div>`)(anonFor(c.id))}</li>`).join('')}</ul>`;
 }
 
 function storyHTML(f){
@@ -1103,16 +1148,20 @@ const ACTIONS = {
   more(el){ UI.expanded[el.dataset.farm] = !UI.expanded[el.dataset.farm]; $('#farmGrid').innerHTML = farmGrid().grid; },
   story(el){ const f = findFarm(el.dataset.farm); if (f) go('/farms/' + f.id); },
   delcomment(el){
-    const {id, farm} = el.dataset;
-    if (REMOTE){ const api = remoteApi(); if (!api) return; api.deleteComment(id).then(() => toast('Comment deleted.')).catch(() => toast('Couldn’t delete that comment. Try again.', true)); return; }
-    S.comments[farm] = (S.comments[farm] || []).filter(c => c.id !== id); save(); $('#commentList').innerHTML = commentList(farm); toast('Comment deleted.');
+    if (!el.classList.contains('confirm')){ el.classList.add('confirm'); el.textContent = 'Tap again to delete'; clearTimeout(el._t); el._t = setTimeout(() => { if (document.contains(el)){ el.classList.remove('confirm'); el.textContent = 'Delete'; } }, 3500); return; }
+    const {id, farm} = el.dataset, key = myKeys()[id]; if (!key) return;
+    const done = () => { setKey(id, null); toast('Comment deleted.'); };
+    if (REMOTE){ const api = remoteApi(); if (!api) return; el.disabled = true; el.textContent = 'Deleting…';
+      api.deleteComment(id, key).then(done).catch(e => { console.error(e); el.disabled = false; el.classList.remove('confirm'); el.textContent = 'Delete'; toast('Couldn’t delete that comment. Try again.', true); }); return; }
+    S.comments[farm] = (S.comments[farm] || []).filter(c => c.id !== id); save(); done();
+    $('#commentList').innerHTML = commentList(farm); $('#c-count').textContent = countLabel(farm);
   },
   savefarm(el){
     if (!me()){ const {path} = parse(); closeModal(); toast('Log in to save farms.'); go(`/login?next=${encodeURIComponent(path)}&save=${encodeURIComponent(el.dataset.farm)}`); return; }
     toggleSaved(el.dataset.farm);
   },
   deleteask(){
-    openModal(`<div class="dialog-body"><p class="eyebrow">Delete account</p><h2 style="font-size:30px;margin-bottom:10px">Delete your account?</h2><p class="muted">Your profile, saved farms and comments will be removed for good. This can’t be undone.</p><div id="delErr"></div><div class="dlg-acts"><button class="pbtn pbtn-line" data-action="close">Keep my account</button><button class="pbtn pbtn-danger-solid" data-action="deleteaccount">Delete account</button></div></div>`);
+    openModal(`<div class="dialog-body"><p class="eyebrow">Delete account</p><h2 style="font-size:30px;margin-bottom:10px">Delete your account?</h2><p class="muted">Your profile and saved farms will be removed for good. This can’t be undone.</p><div id="delErr"></div><div class="dlg-acts"><button class="pbtn pbtn-line" data-action="close">Keep my account</button><button class="pbtn pbtn-danger-solid" data-action="deleteaccount">Delete account</button></div></div>`);
   },
   deleteaccount(el){
     if (REMOTE){
@@ -1120,7 +1169,6 @@ const ACTIONS = {
       api.deleteAccount(S.session).catch(e => { PENDING = null; setBusy(el, false); $('#delErr').innerHTML = `<div class="form-err">${e.code === 'auth/requires-recent-login' ? 'For your security, log out and log back in, then delete your account.' : 'Couldn’t delete your account. Try again.'}</div>`; });
       return;
     }
-    for (const k in (S.comments || {})) S.comments[k] = S.comments[k].filter(c => c.uid !== S.session);
     delete S.users[S.session]; S.session = null; save(); closeModal(); toast('Your account has been deleted.'); go('/');
   },
   demologin(){ const demo = seed().users['ada@example.com']; S.users['ada@example.com'] = {...demo, ...(S.users['ada@example.com'] || {}), pw: demo.pw, saved: S.users['ada@example.com']?.saved || demo.saved}; S.session = 'ada@example.com'; S.remember = true; save(); toast('Welcome back, Ada.'); go(parse().q.next || '/profile'); },
@@ -1185,19 +1233,19 @@ const FORMS = {
     commitMe().then(() => { toast('Changes saved.'); render(true); }).catch(() => setBusy(f, false));
   },
   comment(f){
-    const text = f.elements.text.value.trim(), farm = f.dataset.farm, err = $('#c-err'), u = me();
+    const text = f.elements.text.value.trim(), farm = f.dataset.farm, err = $('#c-err');
     if (!text) { err.textContent = 'Write something first.'; return f.elements.text.focus(); }
     if (text.length > 1000) { err.textContent = 'Keep it under 1,000 characters.'; return; }
     err.textContent = '';
-    const c = {farmId: farm, text, name: u ? u.name.slice(0, 60) : 'Guest', uid: u ? (REMOTE ? S.session : u.email) : null};
-    const done = () => { f.elements.text.value = ''; toast('Comment posted.'); };
+    const c = {farmId: farm, text}, key = newKey();
+    const done = id => { setKey(id, key); f.elements.text.value = ''; toast('Comment posted.'); const box = $('#commentList'); if (box) box.innerHTML = commentList(farm); };
     if (REMOTE){
       const api = remoteApi(); if (!api) return; setBusy(f, true, 'Posting…');
-      api.addComment(c).then(done).catch(e => { console.error(e); err.textContent = 'Couldn’t post your comment. Try again.'; }).finally(() => setBusy(f, false));
+      api.addComment(c, key).then(done).catch(e => { console.error(e); err.textContent = 'Couldn’t post your comment. Try again.'; }).finally(() => setBusy(f, false));
       return;
     }
-    S.comments ||= {}; (S.comments[farm] ||= []).push({...c, id: 'c' + Date.now().toString(36), ts: Date.now()}); save();
-    $('#commentList').innerHTML = commentList(farm); done();
+    const id = 'c' + Date.now().toString(36); S.comments ||= {}; (S.comments[farm] ||= []).push({...c, id, ts: Date.now()}); save();
+    done(id); $('#c-count').textContent = countLabel(farm);
   },
   forgot(f){ const e = f.elements.email.value.trim(); if (!emailOk(e)) return $('#fgErr').textContent = 'Enter a valid email address.';
     if (REMOTE){ const api = remoteApi(); if (!api) return; setBusy(f, true, 'Sending…'); api.resetPassword(e).then(() => { closeModal(); toast(`If an account exists for ${e}, a reset link is on its way.`); }).catch(err => { setBusy(f, false); $('#fgErr').textContent = authMsg(err); }); return; }
@@ -1233,12 +1281,17 @@ if (CFG && CFG.apiKey) {
       signOut: () => A.signOut(auth),
       async loadProfile(uid){ const d = await F.getDoc(F.doc(db, 'users', uid)); return d.exists() ? d.data() : null; },
       saveProfile: (uid, data) => F.setDoc(F.doc(db, 'users', uid), data, { merge: true }),
-      addComment: c => F.addDoc(F.collection(db, 'comments'), { ...c, createdAt: F.serverTimestamp() }),
-      deleteComment: id => F.deleteDoc(F.doc(db, 'comments', id)),
+      async addComment(c, key){
+        const ref = F.doc(F.collection(db, 'comments')), b = F.writeBatch(db);
+        b.set(ref, { ...c, hidden: false, createdAt: F.serverTimestamp() });
+        b.set(F.doc(db, 'commentKeys', ref.id), { key });
+        await b.commit(); return ref.id;
+      },
+      deleteComment: (id, key) => F.updateDoc(F.doc(db, 'comments', id), { hidden: true, deleteKey: key }),
       watchComments: (farmId, cb) => F.onSnapshot(F.query(F.collection(db, 'comments'), F.where('farmId', '==', farmId)),
-        s => cb(s.docs.map(d => { const v = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, name: v.name, text: v.text, uid: v.uid || null, ts: v.createdAt?.toMillis?.() || Date.now() }; })),
+        s => cb(s.docs.map(d => { const v = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, text: v.text, hidden: !!v.hidden, ts: v.createdAt?.toMillis?.() || Date.now() }; }).filter(c => !c.hidden)),
         e => { console.error(e); cb([]); }),
-      async deleteAccount(uid){ const u = auth.currentUser; if (!u) throw new Error('signed out'); const mine = await F.getDocs(F.query(F.collection(db, 'comments'), F.where('uid', '==', uid))); await Promise.all(mine.docs.map(d => F.deleteDoc(d.ref))); await F.deleteDoc(F.doc(db, 'users', uid)); await A.deleteUser(u); },
+      async deleteAccount(uid){ const u = auth.currentUser; if (!u) throw new Error('signed out'); await F.deleteDoc(F.doc(db, 'users', uid)); await A.deleteUser(u); },
       onAuth: cb => A.onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, email: u.email || '', name: u.displayName || '' } : null))
     });
   } catch (e) { console.error('Firebase failed to load', e); window.jkRemoteFailed(e); }
