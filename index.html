@@ -109,7 +109,7 @@ html.locked,html.locked body{overflow:hidden}
 .mm-logout:hover{border-color:var(--ink)}
 .acct-icon{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--green);color:var(--on-green);text-decoration:none;transition:background .15s,box-shadow .15s}
 .acct-icon:hover{background:color-mix(in srgb,var(--green) 86%,#000)}
-.acct-icon.active{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--amber)}
+
 .mm-foot .btn{padding:17px}
 @media (min-width:861px){.mmenu{display:none!important}}
 
@@ -428,15 +428,14 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .c-item{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
 .c-item:last-child{border-bottom:0}
 .c-main{flex:1;min-width:0}
-.c-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);min-height:22px}
-.c-meta b{color:var(--ink);font-size:15px;font-weight:600}
-.c-you{height:20px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green);font-size:12px;font-weight:700;display:inline-flex;align-items:center}
+.c-meta{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;font-size:13.5px;color:var(--muted);min-height:22px}
+.c-meta b{color:var(--ink);font-size:15px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c-dot{opacity:.6}
 .c-when{white-space:nowrap}
 .c-main p{margin:5px 0 0;font-size:15.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.c-del{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:30px;padding:0 12px;border:1.5px solid color-mix(in srgb,var(--danger) 35%,transparent);border-radius:999px;background:none;color:var(--danger);font:600 13px var(--body);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.c-del:hover{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 7%,transparent)}
-.c-del.confirm{background:var(--danger);border-color:var(--danger);color:#fff}
+.c-del{margin-left:auto;flex:none;background:none;border:0;padding:2px 0;color:var(--danger);font:600 13px var(--body);cursor:pointer;opacity:.85}
+.c-del:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.c-del.confirm{opacity:1}
 @media (max-width:860px){.comments{padding:28px 26px 8px}}
 @media (max-width:640px){
   .comments{margin-top:40px;padding:0;background:none;border:0;border-radius:0}
@@ -906,7 +905,7 @@ function renderMobileMenu(){
       ${item('/', 'Home')}${item('/farms', 'Farms')}
       ${u ? '' : item('/login', 'Log in')}
     </ul></nav>
-    <div class="mm-foot">${u ? `<a class="mm-me" href="#/profile"><span class="mm-av" aria-hidden="true">${esc((u.name || '?').trim().charAt(0).toUpperCase())}</span><span class="mm-who"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></span><span class="mm-view">View profile</span></a><button class="mm-logout" data-action="logout">Log out</button>` : `<a class="btn btn-green wide" href="#/signup">Join JIKSONG</a>`}</div>`;
+    <div class="mm-foot">${u ? `<a class="btn btn-green wide" href="#/profile">Your profile</a>` : `<a class="btn btn-green wide" href="#/signup">Join JIKSONG</a>`}</div>`;
 }
 let menuReturn = null;
 function openMenu(){ const m = $('#mmenu'); renderMobileMenu(); fixLinks(m); m.hidden = false; menuReturn = document.activeElement; $('.menu-btn')?.setAttribute('aria-expanded', 'true'); m.querySelector('.mm-close').focus({preventScroll: true, focusVisible: false}); }
@@ -1117,8 +1116,8 @@ function commentList(id){
   if (!list || !list.length) return '';
   const keys = myKeys();
   return `<ul class="c-list">${[...list].sort((a, b) => b.ts - a.ts).map(c => `<li class="c-item">${(a => `<span class="c-av" style="background:${a.bg}" aria-hidden="true">${a.name.split(' ')[1][0]}</span>
-      <div class="c-main"><div class="c-meta"><b>${a.name}</b>${keys[c.id] ? '<span class="c-you">You</span>' : ''}<span class="c-when"><span class="c-dot" aria-hidden="true">·</span> <time datetime="${new Date(c.ts).toISOString()}">${ago(c.ts)}</time></span></div>
-      <p>${esc(c.text)}</p>${keys[c.id] ? `<button class="c-del" data-action="delcomment" data-id="${esc(c.id)}" data-farm="${esc(id)}">Delete</button>` : ''}</div>`)(anonFor(c.id))}</li>`).join('')}</ul>`;
+      <div class="c-main"><div class="c-meta"><b>${a.name}</b><span class="c-when"><span class="c-dot" aria-hidden="true">·</span> <time datetime="${new Date(c.ts).toISOString()}">${ago(c.ts)}</time></span>${keys[c.id] ? `<button class="c-del" data-action="delcomment" data-id="${esc(c.id)}" data-farm="${esc(id)}" aria-label="Delete your comment">Delete</button>` : ''}</div>
+      <p>${esc(c.text)}</p></div>`)(anonFor(c.id))}</li>`).join('')}</ul>`;
 }
 
 function storyHTML(f){
