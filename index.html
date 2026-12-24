@@ -406,16 +406,18 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .c-form{display:flex;gap:14px;align-items:flex-start;padding-bottom:24px}
 .c-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font:700 16px/1 var(--display)}
-.c-av-you{background:var(--band);color:var(--muted)}
-.c-box{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:20px;background:var(--field);transition:border-color .15s,box-shadow .15s}
+.c-av-you{background:var(--band);color:var(--muted);margin-top:4px}
+.c-compose{flex:1;min-width:0}
+.c-row{display:flex;align-items:flex-end;gap:10px}
+.c-box{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--line);border-radius:24px;background:var(--field);transition:border-color .15s,box-shadow .15s}
 .c-box:focus-within{border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 10%,transparent)}
-.c-text{display:block;width:100%;border:0;background:none;resize:none;min-height:56px;padding:13px 16px 4px;font:16px/1.5 var(--body);color:var(--ink);outline:none;field-sizing:content;max-height:280px}
+.c-text{display:block;width:100%;height:45px;min-height:45px;max-height:240px;border:0;background:none;resize:none;overflow-y:auto;padding:11px 18px;font:16px/1.4 var(--body);color:var(--ink);outline:none}
 .c-text::placeholder{color:var(--muted)}
-.c-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 8px 16px}
-.c-note{color:var(--muted);font-size:13px}
-.c-post{height:36px;padding:0 18px;border:0;border-radius:999px;background:var(--green);color:var(--on-green);font:600 14px var(--body);cursor:pointer;transition:background .15s}
-.c-post:hover{background:color-mix(in srgb,var(--green) 85%,#000)}
-.c-post:disabled{opacity:.6;cursor:default}
+.c-post{flex:none;height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--green);color:var(--on-green);font:600 15px var(--body);cursor:pointer;transition:background .15s,opacity .15s}
+.c-post:hover:not(:disabled){background:color-mix(in srgb,var(--green) 85%,#000)}
+.c-post:disabled{opacity:.4;cursor:default}
+.c-note{display:flex;align-items:center;gap:6px;margin:8px 0 0 18px;color:var(--muted);font-size:12.5px}
+.c-note svg{flex:none;position:relative;top:-1px}
 .c-form .err{margin:8px 0 0}
 .c-form .err:empty{display:none}
 .c-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -1107,8 +1109,9 @@ function commentForm(f){
   return `<form class="c-form" data-form="comment" data-farm="${f.id}" novalidate>
     <label class="sr-only" for="c-text">Leave a comment about ${esc(f.name)}</label>
     <span class="c-av c-av-you" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    <div class="c-box"><textarea class="c-text" id="c-text" name="text" rows="2" maxlength="1000" placeholder="Add a comment…"></textarea>
-      <div class="c-actions"><span class="c-note">Posted anonymously</span><button class="c-post" type="submit">Post</button></div></div>
+    <div class="c-compose">
+      <div class="c-row"><div class="c-box"><textarea class="c-text" id="c-text" name="text" rows="1" maxlength="1000" placeholder="Add a comment…"></textarea></div><button class="c-post" type="submit" disabled>Post</button></div>
+      <p class="c-note"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Posted anonymously</p></div>
     <p class="err" id="c-err"></p>
   </form>`;
 }
@@ -1253,7 +1256,7 @@ const FORMS = {
     if (text.length > 1000) { err.textContent = 'Keep it under 1,000 characters.'; return; }
     err.textContent = '';
     const c = {farmId: farm, text}, key = newKey();
-    const done = id => { setKey(id, key); f.elements.text.value = ''; toast('Comment posted.'); const box = $('#commentList'); if (box) box.innerHTML = commentList(farm); };
+    const done = id => { setKey(id, key); f.elements.text.value = ''; f.elements.text.style.height = ''; const pb = f.querySelector('.c-post'); if (pb) pb.disabled = true; toast('Comment posted.'); const box = $('#commentList'); if (box) box.innerHTML = commentList(farm); };
     if (REMOTE){
       const api = remoteApi(); if (!api) return; setBusy(f, true, 'Posting…');
       api.addComment(c, key).then(done).catch(e => { console.error(e); err.textContent = 'Couldn’t post your comment. Try again.'; }).finally(() => setBusy(f, false));
@@ -1266,6 +1269,7 @@ const FORMS = {
     if (REMOTE){ const api = remoteApi(); if (!api) return; setBusy(f, true, 'Sending…'); api.resetPassword(e).then(() => { closeModal(); toast(`If an account exists for ${e}, a reset link is on its way.`); }).catch(err => { setBusy(f, false); $('#fgErr').textContent = authMsg(err); }); return; }
     closeModal(); toast(`If an account exists for ${e}, a reset link is on its way.`); }
 };
+document.addEventListener('input', e => { if (e.target.id === 'c-text'){ const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 240) + 'px'; const b = t.form?.querySelector('.c-post'); if (b && !b.dataset.label) b.disabled = !t.value.trim(); } });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); FORMS[f.dataset.form]?.(f); });
 // Some embedded previews block form submission, so run forms from the button and the Enter key too.
 document.addEventListener('click', e => { const b = e.target.closest('[data-form] button[type=submit]'); if (!b || b.disabled) return; e.preventDefault(); const f = b.closest('[data-form]'); FORMS[f.dataset.form]?.(f); }, true);
