@@ -94,6 +94,8 @@ html.locked,html.locked body{overflow:hidden}
 .mmenu[hidden]{display:none}
 .mm-top{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 20px;border-bottom:1px solid var(--line);flex:none}
 .mm-top .logo{font-size:26px}
+.site-head .logo,.mm-top .logo{position:relative;top:1px}
+@media (max-width:860px){.mm-top .logo{top:2px}}
 .mm-close{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
 .mm-list{list-style:none;margin:0;padding:8px 20px 0}
 .mm-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 2px;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
@@ -337,9 +339,9 @@ textarea.field{border-radius:22px;resize:vertical;min-height:90px}
 .prods.clamp li.extra{display:none}
 .st-harvest .more{margin:2px 0 12px}
 .st-links{display:flex;flex-wrap:wrap;gap:10px;margin:-16px 0 36px}
-.st-link{display:inline-flex;align-items:center;gap:8px}
-.st-link svg{flex:none}
-.st-link .st-ext{opacity:.6;margin-left:-2px}
+.st-link{display:inline-flex;align-items:center;gap:8px;padding-left:16px;padding-right:16px}
+.st-link svg{flex:none;width:16px;height:16px}
+.st-link .st-ext{width:13px;height:13px;opacity:.6;margin-left:-2px}
 .st-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:48px}
 .st-shot{padding:0;border:0;background:var(--soft);border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
 .st-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
